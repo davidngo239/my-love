@@ -1,0 +1,26 @@
+/* Original V66 cascade: id="sunny-v66-social-css" */
+
+#sunnySocial{
+  position:fixed; z-index:46; top:max(20px,calc(env(safe-area-inset-top,0px) + 16px));
+  left:max(14px,calc(env(safe-area-inset-left,0px) + 10px));
+  display:flex; flex-direction:column; align-items:center; gap:9px; width:34px;
+  opacity:0; visibility:hidden; pointer-events:none; transition:opacity .4s ease;
+}
+body.story-done:not(.prologue-active) #sunnySocial{opacity:1;visibility:visible;pointer-events:auto;}
+#sunnySocial .ss-channel{display:flex;flex-direction:column;align-items:center;gap:4px;width:34px;}
+#sunnySocial a{box-sizing:border-box;color:#fff;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif!important;font-style:normal!important;font-weight:400!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;user-select:none;}
+#sunnySocial .ss-icon{display:grid;place-items:center;width:24px;height:24px;border:0;border-radius:7px;box-shadow:0 3px 10px #100a2329;transition:transform .18s ease,filter .18s ease;}
+#sunnySocial .ss-icon svg{display:block;width:15px;height:15px;overflow:visible;}
+#sunnySocial .ss-tiktok .ss-icon{background:#16141c;color:#fff;}
+#sunnySocial .ss-facebook .ss-icon{background:#1877f2;color:#fff;}
+#sunnySocial .ss-facebook .ss-icon svg{width:15px;height:15px;}
+#sunnySocial .ss-follow{display:grid;place-items:center;width:34px;height:15px;padding:0;border:1px solid #fff3;border-radius:4px;background:#21192c68;color:#fff;font-size:9px!important;line-height:1!important;transition:background .18s ease,border-color .18s ease;}
+@media(hover:hover){#sunnySocial .ss-icon:hover{transform:translateY(-2px);filter:brightness(1.1);}#sunnySocial .ss-follow:hover{background:#ffffff26;border-color:#fff7;}}
+#sunnySocial a:active{transform:scale(.96);}
+#sunnySocial a:focus-visible{outline:2px solid #ffe3a8;outline-offset:3px;}
+#sunnySocialNote{position:absolute;left:calc(100% + 8px);top:0;max-width:156px;width:max-content;padding:7px 10px;border:1px solid #ffffff28;border-radius:8px;background:#21182ee8;color:#fff;font:11px/1.4 Arial,sans-serif;pointer-events:none;}
+#sunnySocialNote[hidden]{display:none!important;}
+body.sunny-keyboard-open #sunnySocial,body:has(#sunnyWorld.open) #sunnySocial,body:has(#letterDialog[open]) #sunnySocial,body:has(#journalDialog[open]) #sunnySocial{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+@media(max-width:1000px){#sunnySocial{top:max(48px,calc(env(safe-area-inset-top,0px) + 44px));left:max(8px,calc(env(safe-area-inset-left,0px) + 6px));gap:8px;width:31px;}#sunnySocial .ss-channel{width:31px;gap:3px;}#sunnySocial .ss-icon{width:22px;height:22px;border-radius:6px;}#sunnySocial .ss-icon svg{width:14px;height:14px;}#sunnySocial .ss-follow{width:31px;height:15px;}}
+@media(max-width:1000px) and (max-height:530px) and (orientation:landscape){#sunnySocial{top:max(14px,calc(env(safe-area-inset-top,0px) + 10px));gap:6px;}#sunnySocial .ss-icon{width:21px;height:21px;}#sunnySocial .ss-follow{height:14px;}}
+@media(prefers-reduced-motion:reduce){#sunnySocial,#sunnySocial a{transition:none!important;}}

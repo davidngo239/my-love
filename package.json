@@ -1,0 +1,1 @@
+{"name":"sunny-web","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node scripts/build.mjs --preview && node scripts/serve.mjs","build":"node scripts/build.mjs","preview":"node scripts/build.mjs --preview","serve":"node scripts/serve.mjs","check":"node scripts/check.mjs"},"engines":{"node":">=18"}}

@@ -1,0 +1,5 @@
+PASS real HTTP: all assets, HTML, CSS, JS, gzip, immutable cache
+PASS desktop/mobile 1366 768 send and gift detail, no JS errors
+PASS desktop/mobile 390 844 send and gift detail, no JS errors
+PASS no-JS fallback
+PASS static about page

@@ -1,0 +1,7 @@
+html,body{height:auto!important;min-height:100%;overflow:auto!important;background:#170e25!important}
+body>*:not(noscript){display:none!important}
+#sunny-static{display:block;max-width:760px;padding:clamp(20px,5vw,48px);margin:auto;color:#f9e9ec;line-height:1.7}
+#sunny-static *{font-family:system-ui,sans-serif!important}
+#sunny-static h1{font-size:clamp(27px,5vw,42px);line-height:1.2;color:#ffe1ab}
+#sunny-static img{width:100%;height:auto;border-radius:18px}
+#sunny-static a{color:#ffe1ab}

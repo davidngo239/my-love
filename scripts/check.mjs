@@ -1,0 +1,6 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {spawnSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import assert from 'node:assert/strict';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../dist');
+const manifest=JSON.parse(await fs.readFile(path.join(root,'asset-manifest.json'),'utf8'));
+for(const target of Object.values(manifest)){await fs.access(path.join(root,target));if(target.endsWith('.js')){let run=spawnSync(process.execPath,['--check',path.join(root,target)],{encoding:'utf8'});assert.equal(run.status,0,run.stderr);}}
+for(const p of ['index.html','about/index.html']){let s=await fs.readFile(path.join(root,p),'utf8');assert.match(s,/<html lang="vi"/);assert.match(s,/<title>[^<]+<\/title>/);assert.match(s,/<meta name="description" content="[^\"]+"/);assert.match(s,/<meta property="og:image"/);assert(!s.includes('SEO_HEAD'));assert(!/data:[\w.+/-]+;base64,[A-Za-z0-9+/=]{500}/.test(s));for(const m of s.matchAll(/(?:src|href)="((?:\.\.\/|\.\/)?assets\/[^"?#]+)"/g))await fs.access(path.resolve(root,path.dirname(p),m[1]));if(s.includes('index,follow,max-image-preview:large'))assert.match(s,/<link rel="canonical" href="https:\/\//);}
+console.log('PASS: HTML metadata, local assets, JS syntax and build markers.');

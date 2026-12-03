@@ -1,0 +1,86 @@
+/* Original V66 cascade: id="sunny-v61-clean-gifts" */
+
+
+/* V61: clean gift list and always-visible gift customization. */
+#sunnyWorld .sw-gift-options{margin:9px 0 0;padding:0;border:0;min-width:0}
+#sunnyWorld .sw-gift-options .sw-inline-meta{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px}
+#sunnyWorld .sw-gift-options input[type=color]{width:40px;height:34px;min-width:0;padding:4px;cursor:pointer}
+#sunnyWorld .sw-public-consent{display:flex!important;visibility:visible!important;align-items:flex-start!important;margin:9px 0!important}
+#sunnyWorld .sw-public-consent input{flex:none}
+#sunnyWorld .sw-collection-head{margin:0 0 12px;display:block}
+#sunnyWorld .sw-collection-head h3{margin:0;font-size:16px;line-height:1.45}
+#sunnyWorld .sw-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#sunnyWorld .sw-giftcard{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:stretch;gap:0;min-height:90px;border-radius:12px;padding:0;cursor:pointer;text-align:left}
+#sunnyWorld .sw-giftcard .sw-cardart.sw-visual{height:100%;min-height:90px;width:100%;margin:0;border:0;border-right:1px solid #e5b8cd16;border-radius:0}
+#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art{width:70px;height:70px}
+#sunnyWorld .sw-giftcard .sw-cardart img{object-fit:contain}
+#sunnyWorld .sw-giftcard .sw-cardbody{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px 13px}
+#sunnyWorld .sw-card-meta{display:flex;align-items:baseline;justify-content:space-between;min-width:0;gap:8px;flex-wrap:wrap}
+#sunnyWorld .sw-card-meta .sw-card-author{font-size:14px!important;margin:0;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;max-width:100%}
+#sunnyWorld .sw-gift-date{font:11px/1.4 system-ui,sans-serif!important;color:#bfaacb;white-space:nowrap}
+#sunnyWorld .sw-cardbody .sw-cardtext{font:12px/1.55 system-ui,sans-serif!important;min-height:0;-webkit-line-clamp:3;white-space:pre-wrap;overflow-wrap:anywhere;color:#f2e2eb}
+#sunnyWorld .sw-list-empty{color:#c9b6cc;padding:18px 0;margin:0;text-align:center}
+#sunnyWorld .sw-gift-detail{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:16px;align-items:start}
+#sunnyWorld .sw-gift-detail .sw-detail-visual{display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+#sunnyWorld .sw-gift-detail .sw-detail-visual .sw-visual{width:100%;min-width:0}
+#sunnyWorld .sw-gift-detail-text{min-width:0}
+#sunnyWorld .sw-gift-detail-text h3{margin:0 0 5px;overflow-wrap:anywhere}
+#sunnyWorld .sw-gift-detail-text .sw-detail-author{white-space:normal;overflow-wrap:anywhere}
+#sunnyWorld .sw-gift-detail-text .sw-detail-copy{margin-top:12px}
+#sunnyWorld #swCardText{height:150px;min-height:150px;max-height:320px;resize:vertical}
+#sunnyWorld .sw-card-preview{width:min(100%,460px);height:auto;aspect-ratio:auto;min-height:0!important;background-size:100% auto!important;background-position:center top!important}
+#sunnyWorld .sw-card-preview::before{background:linear-gradient(180deg,#170e2755,transparent 15%,transparent 50%,#1c142d 100%);max-height:300px}
+#sunnyWorld .sw-card-art-space{width:100%;height:clamp(105px,23vw,173px);flex:none}
+#sunnyWorld .sw-card-preview .sw-card-wish{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;max-width:100%;margin:0!important;padding:8px 1px 4px;line-height:1.55;font-size:12px!important;background:linear-gradient(180deg,#1c142d30,#1c142d);border-radius:8px}
+@media(max-width:700px){
+ #sunnyWorld .sw-giftcard{grid-template-columns:76px minmax(0,1fr);min-height:82px}
+ #sunnyWorld .sw-giftcard .sw-cardart.sw-visual{min-height:82px}
+ #sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art{width:58px;height:58px}
+ #sunnyWorld .sw-giftcard .sw-cardbody{padding:10px;gap:5px}
+ #sunnyWorld .sw-card-meta{gap:3px 8px}
+ #sunnyWorld .sw-gift-detail{grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:12px}
+ #sunnyWorld .sw-gift-detail .sw-detail-visual .sw-visual{height:100px}
+ #sunnyWorld .sw-gift-detail .sw-detail-visual .sw-preview-art{width:86px;height:86px;max-width:100%}
+ #sunnyWorld .sw-card-art-space{height:clamp(100px,34vw,148px)}
+ #sunnyWorld #swCardText{height:150px;min-height:150px}
+}
+
+/* Original V66 cascade: id="sunny-v62-gift-media" */
+
+/* V62: compact attachment toolbar and gift cards */
+#sunnyWorld .sw-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#sunnyWorld .sw-giftcard{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0;overflow:hidden;background:linear-gradient(145deg,#ffffff09,#18102028);border:1px solid #e5b8d42b;border-radius:12px;text-align:left;transition:border-color .2s,background .2s}
+#sunnyWorld .sw-giftcard:hover{border-color:#f1cbd48a;background:#ffffff0d}
+#sunnyWorld .sw-giftcard .sw-cardart.sw-visual{height:116px;min-height:116px;width:100%;border:0;border-bottom:1px solid #e5b8cd16;border-radius:0;position:relative}
+#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art{width:100%;height:100%;max-width:100%;max-height:100%;display:grid;place-items:center}
+#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art canvas,#sunnyWorld .sw-giftcard .sw-cardart .sw-object{width:88px;height:88px}
+#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art canvas{inset:0!important;margin:auto!important}
+#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art img,#sunnyWorld .sw-card-video{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+#sunnyWorld .sw-play-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:29px;height:29px;display:grid;place-items:center;background:#160d25a0;color:#fff;font-size:12px}
+#sunnyWorld .sw-giftcard .sw-cardbody{padding:11px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex:1;gap:5px}
+#sunnyWorld .sw-gift-title{font:600 14px/1.35 system-ui,sans-serif!important;color:#ffe3b9;overflow-wrap:anywhere;white-space:normal!important;margin:0;display:block}
+#sunnyWorld .sw-cardbody .sw-gift-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#sunnyWorld .sw-card-meta{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+#sunnyWorld .sw-card-meta .sw-card-author{font-size:12px!important}
+#sunnyWorld .sw-cardbody .sw-cardtext{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-height:4.65em;font-size:11px!important}
+#sunnyWorld .sw-list-empty{grid-column:1/-1}
+#sunnyWorld .sw-detail-sender{margin:5px 0 3px;font-size:13px}
+#sunnyWorld .sw-media-panel{margin:9px 0 6px;min-width:0}
+#sunnyWorld .sw-media-panel>label{margin:0 0 5px;display:block;font-size:11px;color:#d4bdd6}
+#sunnyWorld .sw-media-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#sunnyWorld .sw-media-tools button{padding:8px 3px;min-width:0;min-height:35px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #e1b8cf35;border-radius:8px;background:#ffffff09;color:#f3dfec;font:500 11px/1.25 system-ui,sans-serif!important;white-space:nowrap;cursor:pointer}
+#sunnyWorld .sw-media-tools button svg{flex:0 0 15px;width:15px;height:15px;color:#f5c8a5}
+#sunnyWorld .sw-media-tools button:hover{background:#f5c8a51a;border-color:#f5c8a577}
+#sunnyWorld .sw-media-tools button.recording{color:#ffb1b7;border-color:#ff8f9a90;background:#b62d4329}
+#sunnyWorld .sw-media-tools button:disabled{opacity:.48;cursor:default}
+#sunnyWorld .sw-media-panel [hidden]{display:none!important}
+#sunnyWorld .sw-media-status{font:11px/1.45 system-ui,sans-serif;color:#f1c5b8;padding:6px 2px 0}
+#sunnyWorld .sw-media-preview{border:1px solid #e5b8cd26;border-radius:9px;background:#ffffff06;margin-top:6px;padding:7px;min-width:0}
+#sunnyWorld .sw-media-info{display:flex;align-items:center;gap:6px;min-width:0;color:#ebd8ed;font:11px/1.3 system-ui,sans-serif}
+#sunnyWorld .sw-media-info>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sunnyWorld .sw-media-info small{white-space:nowrap;color:#bfaacb;font-size:10px}
+#sunnyWorld .sw-media-remove{border:0;background:transparent;padding:3px;display:grid;place-items:center;color:#e4c8db;cursor:pointer}
+#sunnyWorld .sw-media-preview img,#sunnyWorld .sw-media-preview video,#sunnyWorld .sw-camera-live{display:block;max-height:150px;max-width:100%;width:100%;object-fit:contain;border-radius:6px;margin-top:6px}
+#sunnyWorld .sw-media-preview audio{width:100%;height:34px;margin-top:6px}
+#sunnyWorld #swMain video:not(.sw-card-video){max-width:100%}
+@media(max-width:700px){#sunnyWorld #swPresetForm .sw-name-grid{max-height:104px!important}#sunnyWorld .sw-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sunnyWorld .sw-giftcard .sw-cardart.sw-visual{height:98px;min-height:98px}#sunnyWorld .sw-giftcard .sw-cardart .sw-preview-art canvas,#sunnyWorld .sw-giftcard .sw-cardart .sw-object{width:72px;height:72px}#sunnyWorld .sw-giftcard .sw-cardbody{padding:9px}#sunnyWorld .sw-cardbody .sw-gift-title{font-size:12px!important}#sunnyWorld .sw-media-tools button{font-size:10px!important}}
