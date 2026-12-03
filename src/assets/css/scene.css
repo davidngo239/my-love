@@ -91,7 +91,7 @@ dialog input{font-size:16px!important;touch-action:manipulation}button{touch-act
 #prologue .prologue-end{font-size:clamp(15px,2vw,20px);color:#f0d2c1}
 #hud{position:absolute;inset:auto auto max(20px,calc(env(safe-area-inset-bottom) + 8px)) 24px;pointer-events:none;width:auto;height:auto}
 #hud .actions{pointer-events:auto;gap:15px}#footerActions{inset:auto 24px max(20px,calc(env(safe-area-inset-bottom) + 8px)) auto;gap:15px}
-#footerActions button[hidden]{display:none!important}#letterButton{display:none}body.story-done #letterButton{display:inline-flex}
+#footerActions button[hidden]{display:none!important}
 #letterDialog{width:min(700px,92vw);max-height:86dvh;background:linear-gradient(150deg,#211530,#140d24);border:1px solid #d9aeaf35;border-radius:14px;padding:clamp(22px,5vw,48px);color:#f8e8df;overflow:auto;touch-action:pan-y}
 #letterDialog h2{font:400 clamp(27px,4vw,43px)/1.15 var(--sun-serif);color:#ffe0a8;letter-spacing:-.03em;margin:18px 0 8px}
 #letterDialog p{font:400 clamp(15px,1.8vw,18px)/1.8 var(--sun-serif);color:#f4e0e7;margin:16px 0}
@@ -209,7 +209,7 @@ html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}#sc
 /* V23 typography + cleanup */
 :root{--sun-script:"Dancing Script",cursive}
 html,body,button,input,textarea,select,dialog,summary{font-family:var(--sun-script)!important}
-.brand,.little,.eyebrow,.chapter,#hint,#mode,#dateLabel,#chapterDetail,#storyChapter,.actions button,#footerActions button,#skip,#replay,#letterButton,#openNow,#monthRow button,#closeJournal,#saveInfo,#closeInfo,#toast,.journalHead .little,.field label,.field small,.story-sign{font-family:var(--sun-script)!important}
+.brand,.little,.eyebrow,.chapter,#hint,#mode,#dateLabel,#chapterDetail,#storyChapter,.actions button,#footerActions button,#skip,#replay,#openNow,#monthRow button,#closeJournal,#saveInfo,#closeInfo,#toast,.journalHead .little,.field label,.field small,.story-sign{font-family:var(--sun-script)!important}
 #dedicationTitle,#footerCaption,.sunny-subtitle,.sunny-age,#heroTitle,#monthLabel,#weekLabel,#monthText,#dateLabel,h1,h2,h3,h4,p,li,span,div{font-family:var(--sun-script)!important}
 #cinemaFooter{grid-template-columns:1fr 1fr auto!important;padding:14px 30px 12px!important}
 .dedication{display:flex!important;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;min-width:0}
@@ -227,7 +227,7 @@ html,body,button,input,textarea,select,dialog,summary{font-family:var(--sun-scri
 #monthText{font-size:clamp(24px,1.8vw,34px)!important}
 #dateLabel,#weekLabel{font-size:clamp(20px,1.4vw,28px)!important}
 #monthRow button{font-size:clamp(20px,1.3vw,28px)!important}
-#skip,#replay,#letterButton{font-size:clamp(18px,1.25vw,24px)!important;line-height:1!important}
+#skip,#replay{font-size:clamp(18px,1.25vw,24px)!important;line-height:1!important}
 #sunrise{--sx:96.2%!important;--sy:4.2%!important}
 #sunrise::after{right:-1%!important;top:-6%!important;width:min(82vw,1240px)!important;height:min(132vh,1200px)!important;opacity:.84!important}
 .sun-orb{width:clamp(210px,23vw,360px)!important;transform:translate(-22%,-22%)!important;box-shadow:0 0 34px 14px rgba(255,245,199,.42),0 0 92px 28px rgba(255,199,112,.36),0 0 220px 56px rgba(255,174,97,.25),0 0 360px 96px rgba(255,170,100,.14)!important}
@@ -240,7 +240,7 @@ html,body,button,input,textarea,select,dialog,summary{font-family:var(--sun-scri
   .sunny-age{font-size:clamp(14px,4.5vw,20px)!important}
   #footerCaption{font-size:clamp(18px,5.8vw,26px)!important}
   #chapterDetail{font-size:clamp(12px,4vw,17px)!important}
-  #skip,#replay,#letterButton{font-size:clamp(15px,4.4vw,19px)!important}
+  #skip,#replay{font-size:clamp(15px,4.4vw,19px)!important}
   #sunrise{--sx:98%!important;--sy:3.2%!important}
   .sun-orb{width:clamp(175px,52vw,260px)!important;transform:translate(-18%,-18%)!important}
   .sun-rays{width:150vw!important;transform:translate(-10%,-10%)!important}
@@ -396,6 +396,8 @@ body.prologue-active #cinemaFooter>.sound-toggle{pointer-events:none!important}
 /* One fixed audio control, above both views, without a visible container. */
 #sunnySound{position:fixed!important;inset:auto max(10px,calc(env(safe-area-inset-right) + 6px)) max(12px,calc(env(safe-area-inset-bottom) + 8px)) auto!important;z-index:40!important;display:grid!important;place-items:center;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#ffe6c8!important;opacity:.76;transform:none!important;pointer-events:auto;cursor:pointer;transition:opacity .2s ease,bottom .5s ease!important}
 body.prologue-active #sunnySound{bottom:max(33px,calc(env(safe-area-inset-bottom) + 23px))!important}
+body.story-done:not(.prologue-active) #sunnySound{inset:max(52px,calc(env(safe-area-inset-top,0px) + 44px)) max(18px,env(safe-area-inset-right,0px)) auto auto!important}
+@media(max-width:700px){body.story-done:not(.prologue-active) #sunnySound{right:max(8px,env(safe-area-inset-right,0px))!important}}
 #sunnySound:hover,#sunnySound:focus-visible{opacity:1;background:transparent!important}
 #sunnySound:focus-visible{outline:1px dashed #ffe6c888;outline-offset:1px}
 #sunnySound svg{width:16px!important;height:16px!important;stroke-width:1.6!important;display:block!important}

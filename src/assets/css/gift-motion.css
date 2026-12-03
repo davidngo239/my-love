@@ -1,0 +1,226 @@
+/* The artwork moves inside a stationary preview or scene button. */
+#sunnyWorld .sw-preview-art,
+#sunnyWorld .sw-preview-art .sw-object,
+#sunnyWorld .sw-preview-art img {
+  animation: none;
+}
+
+#sunnyWorldMarks .sw-motion {
+  will-change: auto;
+}
+
+.sw-gift-motion {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  --gift-period: 6.8s;
+  --gift-animation: gift-drift;
+  animation: var(--gift-animation) var(--gift-period) ease-in-out infinite;
+  animation-delay: calc(var(--gift-period) * var(--gift-phase));
+  animation-play-state: var(--gift-play-state, paused);
+}
+
+#swGiftPreview .sw-gift-motion {
+  position: relative;
+  width: 47px;
+  height: 47px;
+}
+
+#sunnyWorld .sw-media-preview img.sw-gift-motion {
+  position: static;
+}
+
+[data-gift-playing] [data-gift-visible] {
+  --gift-play-state: running;
+}
+
+.sw-gift-motion[data-gift-type="star"] { --gift-animation: gift-twinkle; --gift-period: 5.2s; }
+.sw-gift-motion[data-gift-type="gift"] { --gift-animation: gift-box-bob; --gift-period: 5.8s; }
+.sw-gift-motion[data-gift-type="heart"] { --gift-animation: gift-heartbeat; --gift-period: 2.6s; }
+.sw-gift-motion[data-gift-type="flower"] {
+  --gift-animation: gift-sway;
+  --gift-period: 5.7s;
+  transform-origin: 50% 82%;
+}
+.sw-gift-motion[data-gift-type="moon"] { --gift-animation: gift-moon-float; --gift-period: 7.3s; }
+.sw-gift-motion[data-gift-type="butterfly"] { --gift-animation: gift-butterfly-drift; --gift-period: 4.9s; }
+.sw-gift-motion[data-gift-type="rainbow"] { --gift-animation: gift-rainbow-float; --gift-period: 6.9s; }
+.sw-gift-motion[data-gift-type="crystal"] { --gift-animation: gift-crystal-float; --gift-period: 6.6s; }
+.sw-gift-motion[data-gift-type="sun"] { --gift-animation: gift-sun-float; --gift-period: 8.8s; }
+.sw-gift-motion[data-gift-type="lantern"] {
+  --gift-animation: gift-sway;
+  --gift-period: 6.4s;
+  transform-origin: 50% 17%;
+}
+.sw-gift-motion[data-gift-type="cloud"] { --gift-animation: gift-cloud-drift; --gift-period: 10.6s; }
+.sw-gift-motion[data-gift-type="bubble"] { --gift-animation: gift-bubble-float; --gift-period: 5.9s; }
+.sw-gift-motion[data-gift-type="photo"] { --gift-animation: gift-photo-float; --gift-period: 7.8s; }
+
+.sw-gift-motion:is([data-gift-type="star"], [data-gift-type="gift"], [data-gift-type="moon"])::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  opacity: 0;
+  animation: var(--gift-light-animation) var(--gift-light-period) ease-in-out infinite;
+  animation-delay: calc(var(--gift-light-period) * var(--gift-phase));
+  animation-play-state: var(--gift-play-state, paused);
+}
+
+.sw-gift-motion[data-gift-type="star"]::before {
+  --gift-light-animation: gift-star-rays;
+  --gift-light-period: 11.4s;
+  background:
+    radial-gradient(ellipse 44% 2% at center, #fff8df96, transparent),
+    radial-gradient(ellipse 2% 44% at center, #fff8df96, transparent);
+}
+
+.sw-gift-motion[data-gift-type="gift"]::before {
+  --gift-light-animation: gift-box-glow;
+  --gift-light-period: 13s;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--gift-color) 65%, #fff7db), #ffe4b72e 33%, transparent 69%);
+}
+
+.sw-gift-motion[data-gift-type="moon"]::before {
+  --gift-light-animation: gift-moon-glow;
+  --gift-light-period: 7.3s;
+  background: radial-gradient(circle, color-mix(in srgb, var(--gift-color) 45%, transparent), transparent 66%);
+}
+
+.sw-gift-motion :is(.sw-gift-wings, .sw-gift-sun-rays, .sw-gift-lantern-light) {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: var(--gift-part-animation) var(--gift-part-period) var(--gift-part-ease, ease-in-out) infinite;
+  animation-delay: calc(var(--gift-part-period) * var(--gift-phase));
+  animation-play-state: var(--gift-play-state, paused);
+}
+
+.sw-gift-wings { --gift-part-animation: gift-wingbeat; --gift-part-period: 2.4s; }
+.sw-gift-sun-rays { --gift-part-animation: gift-sun-spin; --gift-part-period: 38s; --gift-part-ease: linear; }
+.sw-gift-lantern-light { --gift-part-animation: gift-lantern-glow; --gift-part-period: 4.5s; }
+
+#sunnyWorldMarks .sw-ripple,
+#sunnyWorldMarks .sw-reflection {
+  animation: var(--gift-water-animation) 6s ease-in-out infinite;
+  animation-delay: calc(6s * var(--gift-phase));
+  animation-play-state: var(--gift-play-state, paused);
+}
+
+#sunnyWorldMarks .sw-ripple { --gift-water-animation: gift-water-ripple; }
+#sunnyWorldMarks .sw-reflection { --gift-water-animation: gift-water-reflection; }
+#sunnyWorldMarks .sw-mark.just-added :is(.sw-motion, .sw-arrival-glow) {
+  animation-play-state: var(--gift-play-state, paused) !important;
+}
+
+@keyframes gift-twinkle {
+  0%, 100% { opacity: .92; }
+  36% { opacity: .79; }
+  65% { opacity: 1; }
+  82% { opacity: .89; }
+}
+@keyframes gift-star-rays {
+  0%, 35%, 100% { opacity: 0; transform: rotate(18deg) scale(.65); }
+  15% { opacity: .58; transform: rotate(30deg) scale(1.08); }
+}
+@keyframes gift-box-bob {
+  0%, 100% { transform: translateY(2%) rotateZ(-3deg) rotateY(-7deg); }
+  50% { transform: translateY(-5%) rotateZ(3deg) rotateY(7deg); }
+}
+@keyframes gift-box-glow {
+  0%, 28%, 100% { opacity: 0; transform: scale(.83); }
+  12% { opacity: .48; transform: scale(1.12); }
+}
+@keyframes gift-heartbeat {
+  0%, 27%, 55%, 100% { transform: scale(1); }
+  15% { transform: scale(1.075); }
+  39% { transform: scale(1.04); }
+}
+@keyframes gift-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  46% { transform: rotate(6deg); }
+  77% { transform: rotate(1deg); }
+}
+@keyframes gift-moon-float {
+  0%, 100% { transform: translate(-2%, 2%) rotate(-3deg); }
+  50% { transform: translate(2%, -6%) rotate(3deg); }
+}
+@keyframes gift-moon-glow {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .58; }
+}
+@keyframes gift-butterfly-drift {
+  0%, 100% { transform: translate(-4%, 2%) rotate(-5deg); }
+  49% { transform: translate(4%, -7%) rotate(5deg); }
+  74% { transform: translate(0%, -2%) rotate(1deg); }
+}
+@keyframes gift-wingbeat {
+  0%, 44%, 75%, 100% { transform: scaleX(1); }
+  18% { transform: scaleX(.67); }
+  58% { transform: scaleX(.77); }
+}
+@keyframes gift-rainbow-float {
+  0%, 100% { transform: translateY(2%) rotate(-2deg); opacity: .84; }
+  53% { transform: translateY(-6%) rotate(2deg); opacity: 1; }
+}
+@keyframes gift-crystal-float {
+  0%, 100% { transform: translateY(1%) rotate(-3deg); }
+  50% { transform: translateY(-4%) rotate(3deg); }
+}
+@keyframes gift-sun-float {
+  0%, 100% { transform: translateY(2%); }
+  50% { transform: translateY(-3%); }
+}
+@keyframes gift-sun-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes gift-lantern-glow {
+  0%, 100% { opacity: .55; }
+  26% { opacity: .83; }
+  60% { opacity: .66; }
+  83% { opacity: .76; }
+}
+@keyframes gift-cloud-drift {
+  0%, 100% { transform: translate(-7%, 1%); }
+  50% { transform: translate(7%, -3%); }
+}
+@keyframes gift-bubble-float {
+  0%, 100% { transform: translate(-2%, 3%) scale(1.03, .98); }
+  51% { transform: translate(3%, -6%) scale(.98, 1.045); }
+}
+@keyframes gift-photo-float {
+  0%, 100% { transform: translateY(1%) rotate(-2deg); }
+  50% { transform: translateY(-4%) rotate(2deg); }
+}
+@keyframes gift-drift {
+  0%, 100% { transform: translateY(1%) rotate(-3deg); }
+  50% { transform: translateY(-5%) rotate(3deg); }
+}
+@keyframes gift-water-ripple {
+  0%, 100% { scale: .9; opacity: .32; }
+  75% { scale: 1.18; opacity: .11; }
+}
+@keyframes gift-water-reflection {
+  0%, 100% { transform: scaleY(-1) scaleX(.97) skewX(-3deg); opacity: .27; }
+  50% { transform: scaleY(-1) scaleX(1.04) skewX(3deg); opacity: .35; }
+}
+
+@keyframes gift-soft-light {
+  0%, 100% { opacity: .78; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-gift-motion[data-gift-type] {
+    --gift-animation: gift-soft-light;
+    --gift-period: 6.4s;
+  }
+
+  .sw-gift-motion::before,
+  .sw-gift-motion :is(.sw-gift-wings, .sw-gift-sun-rays, .sw-gift-lantern-light),
+  #sunnyWorldMarks :is(.sw-ripple, .sw-reflection),
+  #sunnyWorldMarks .sw-mark.just-added :is(.sw-motion, .sw-arrival-glow) {
+    animation: none !important;
+  }
+}

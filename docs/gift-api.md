@@ -15,14 +15,14 @@ For an immediate GET on page initialization, insert this configuration before th
 
 ```html
 <script>
-window.SunnyGiftConfig = { baseURL: '/api/sunny' };
+window.SunnyGiftConfig = { baseURL: '/api/my-love' };
 </script>
 ```
 
 Or configure after the page has loaded:
 
 ```js
-await window.SunnyGiftAPI.useHTTP('/api/sunny');
+await window.SunnyGiftAPI.useHTTP('/api/my-love');
 ```
 
 This promise waits for the remote GET, not for local rendering. If the GET fails, the configured adapter remains active and the UI can still use cached/pending data. To avoid mixing data from different accounts/environments, use a stable `scope` unique to the signed-in viewer and backend. `useHTTP(base, { scope, credentials, headers })` is supported. Never embed backend secrets in public HTML.
@@ -42,10 +42,10 @@ await SunnyGiftAPI.use({
 
 | Method | Path | Response |
 | --- | --- | --- |
-| GET | `/api/sunny/gifts` | 200, array of gifts accessible to current visitor |
-| POST | `/api/sunny/gifts` | 201 or 200, stored gift (including on duplicate idempotent request) |
-| PUT | `/api/sunny/gifts/:id` | 200, stored gift |
-| DELETE | `/api/sunny/gifts/:id` | 204 (idempotent, including already deleted) |
+| GET | `/api/my-love/gifts` | 200, array of gifts accessible to current visitor |
+| POST | `/api/my-love/gifts` | 201 or 200, stored gift (including on duplicate idempotent request) |
+| PUT | `/api/my-love/gifts/:id` | 200, stored gift |
+| DELETE | `/api/my-love/gifts/:id` | 204 (idempotent, including already deleted) |
 
 The HTTP adapter sends `Idempotency-Key`: client gift ID for POST, operation ID for PUT/DELETE. Backend must enforce a unique gift ID and idempotent mutation semantics; a client retry cannot guarantee exactly-once processing on a non-idempotent server. Responses for POST/PUT must include the same ID and valid layout. GET must return all records the current viewer is authorized to see, including their own submitted gifts.
 
@@ -83,3 +83,11 @@ The layout uses normalized x/y, reference CSS-pixel size, and normalized depth. 
 - `sunny:gift-list-error`: GET failure; cached data remains.
 
 IndexedDB database `sunny-love-universe` version 2 adds `giftCache` and `giftOutbox` stores. Legacy `sunny.world.v1` localStorage records are migrated into the local test adapter only when durable IndexedDB storage is available. The legacy collection key is removed after migration. New localStorage keys are `sunny.gift.submit.v58.<operationId>`. Data persists only when the browser allows storage on that origin. Clearing site data, exceeding quota, a hard crash before the first disk commit, or opening a different file origin can prevent recovery. Serve the website from a stable HTTPS origin for production. Use backend backup and durable server storage.
+
+## My Love deployment
+
+The production build uses the HTTPS My Love URL from site.config.json. SUNNY_GIFT_API can override it. For local API testing, run:
+
+    SUNNY_GIFT_API=http://127.0.0.1:3000/api/my-love npm run dev
+
+A preview without the override uses the local adapter. The My Love HTTP adapter keeps an anonymous owner token in localStorage for this browser. Clearing the token removes access to unapproved gifts on this browser. Media URLs returned by the API are resolved against the configured API host.
