@@ -3,7 +3,10 @@
   "siteName": "Sunny",
   "title": "Sunny - Mặt trời bé nhỏ | Thế giới yêu thương của bé",
   "description": "Chào mừng đến thế giới của Sunny, mặt trời bé nhỏ của ba mẹ. Khám phá hoa sen, trò chuyện cùng thiên thần và gửi lời chúc, quà yêu thương dành cho bé.",
-  "social": { "tiktok": "", "facebook": "" },
+  "social": {
+    "tiktok": "https://www.tiktok.com/@nhababysunny",
+    "facebook": "https://www.facebook.com/people/M%E1%BA%B9-Cam-Cam-n%C3%A8/100084854802111/"
+  },
   "giftApiBaseURL": "https://api.anhdevcapital.com/api/my-love",
   "giftTransferEnabled": false,
   "giftTransfer": null

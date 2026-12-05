@@ -1,143 +1,457 @@
 <!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#140d27"><!-- SEO_HEAD -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<html lang="vi">
 
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#140d27" />
+  <!-- SEO_HEAD -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
 
+  <link rel="preload" as="image" href="./assets/images/intro-art.jpg" fetchpriority="high" />
+  <link rel="stylesheet" href="./assets/css/scene.css" />
+  <link rel="stylesheet" href="./assets/css/chat.css" />
+  <link rel="stylesheet" href="./assets/css/gifts.css" />
+  <link rel="stylesheet" href="./assets/css/responsive.css" />
+  <link rel="stylesheet" href="./assets/css/gift-media.css" />
+  <link rel="stylesheet" href="./assets/css/gift-motion.css" />
+  <link rel="stylesheet" href="./assets/css/social.css" />
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <noscript>
+    <link rel="stylesheet" href="./assets/css/no-js.css" />
+  </noscript>
+  <script src="./assets/js/config.js" defer></script>
+  <script src="./assets/js/scene.js" defer></script>
+  <script src="./assets/js/angel.js" defer></script>
+  <script src="./assets/js/chat.js" defer></script>
+  <script src="./assets/js/gifts.js" defer></script>
+  <script src="./assets/js/mobile.js" defer></script>
+  <script src="./assets/js/social.js" defer></script>
+</head>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<link rel="preload" as="image" href="./assets/images/intro-art.jpg" fetchpriority="high">
-<link rel="stylesheet" href="./assets/css/scene.css">
-<link rel="stylesheet" href="./assets/css/chat.css">
-<link rel="stylesheet" href="./assets/css/gifts.css">
-<link rel="stylesheet" href="./assets/css/responsive.css">
-<link rel="stylesheet" href="./assets/css/gift-media.css">
-<link rel="stylesheet" href="./assets/css/gift-motion.css">
-<link rel="stylesheet" href="./assets/css/social.css">
-<link rel="stylesheet" href="./assets/css/site.css">
-<noscript><link rel="stylesheet" href="./assets/css/no-js.css"></noscript>
-<script src="./assets/js/config.js" defer></script>
-<script src="./assets/js/scene.js" defer></script>
-<script src="./assets/js/angel.js" defer></script>
-<script src="./assets/js/chat.js" defer></script>
-<script src="./assets/js/gifts.js" defer></script>
-<script src="./assets/js/mobile.js" defer></script>
-<script src="./assets/js/social.js" defer></script>
-</head><body><audio id="sunnyMusic" autoplay preload="none" loop src="./assets/audio/ngay-con-den.mp3"></audio><main id="scene" aria-label="Thế giới của mẹ và bé, chạm vào bụng mẹ để tương tác"><div id="backdrop"></div><canvas id="gpu" aria-hidden="true"></canvas><canvas id="soft" aria-hidden="true"></canvas><canvas id="overlay" aria-hidden="true"></canvas><div id="threeFX" aria-hidden="true"></div><div id="sunrise" aria-hidden="true"><i class="sun-rays"></i><i class="sun-orb"></i></div><div id="shade"></div><section id="introCopy" aria-live="polite"><div id="introIndex">01 / 04</div><h2 id="introTitle">Hạt mầm ánh sáng</h2><div id="introLine">Mọi điều kỳ diệu bắt đầu từ một điểm sáng.</div><div id="introProgress"><span></span></div></section><dialog id="infoDialog"><form id="infoForm"><h2>Thế giới của con gái yêu</h2><p>Nhập tên gọi và ngày dự sinh để trang tự tính tuổi thai ước tính. Thông tin chỉ lưu trên trình duyệt này.</p><label for="babyName">Tên gọi của con gái</label><input id="babyName" maxlength="40" placeholder="Ví dụ: Công chúa nhỏ"><label for="dueDate">Ngày dự sinh</label><input id="dueDate" type="date"><div class="formActions"><button id="closeInfo" type="button">Đóng</button><button class="primary" type="submit">Lưu thông tin</button></div></form></dialog><div id="toast" role="status" aria-live="polite">Sunny vừa khẽ cử động...</div><div id="status">Đang thắp sáng thế giới nhỏ...</div><div id="fallbackMessage">Không thể khởi tạo khung cảnh. Hãy thử tải lại tệp hoặc mở bằng Chrome / Edge.</div></main><div id="prologue" aria-label="Lời chào gửi Sunny"><div class="intro-photo-fill"></div><div class="intro-photo"></div><div id="intro-tint"></div><div id="intro-sun"></div><canvas id="intro-space" aria-hidden="true"></canvas><div id="intro-shade"></div><div class="intro-mast"></div><div id="credits-viewport"><div id="credits-track"></div></div><div id="intro-controls"><button id="openNow" type="button">Bỏ qua</button></div><div id="intro-progress"><i></i></div></div><div id="intro-flash" aria-hidden="true"></div><div id="scene-curtain" aria-hidden="true"></div><div id="storyWords" aria-live="polite"><div id="storyVerse"></div></div><footer id="cinemaFooter"><div class="dedication"><h1 id="dedicationTitle"><span class="welcome-label">Welcome,</span><span class="sunny-name">Sunny!</span></h1><div class="sunny-subtitle">Mặt trời bé nhỏ của ba mẹ</div><!-- SUNNY AGE: edit these two sample numbers directly. --><div class="sunny-age"><span>8</span> tháng <span class="age-dot" aria-hidden="true">·</span> <span>12</span> ngày</div></div><div id="footerCaption"><span id="chapterLine">Một hạt sáng, một phép màu...</span><span id="chapterDetail"></span></div><div id="footerActions"><button id="journalButton" hidden>Hành trình của con <span>⌄</span></button><button id="fullscreenButton" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button></div><div id="hud"><div class="top"><div class="brand">The miracle of life</div><div class="actions"><button id="skip">Bỏ qua</button><button id="replay" hidden title="Xem lại mở đầu"><svg viewBox="0 0 16 16"><path d="M2 7a6 6 0 1 1 1 5M2 2v5h5"/></svg>Xem lại</button></div></div><div class="bottom"><span class="chapter" id="chapter">01 / Khởi nguồn</span><span id="hint">Một hạt sáng, một phép màu...</span><span id="mode"></span></div></div></footer><button type="button" id="sunnySound" class="sound-toggle" aria-label="Bật âm thanh" title="Bật âm thanh"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button><dialog id="journalDialog"><div class="journalHead"><span class="little">CHÍN THÁNG YÊU THƯƠNG</span><button id="closeJournal" aria-label="Đóng">×</button></div><section id="story" aria-label="Lời nhắn của cha mẹ"><div class="eyebrow">Một thế giới nhỏ dành cho con gái</div><h2 id="heroTitle">Công chúa nhỏ<br>của ba mẹ</h2><p>Con gái yêu, mỗi nhịp tim và mỗi lần con khẽ đạp là một phép màu. Ba mẹ đang chờ ngày được ôm con vào lòng.</p></section><aside id="milestone" aria-label="Hành trình thai kỳ"><div class="eyebrow">Nhật ký chờ công chúa</div><div id="monthLabel">9 tháng yêu thương</div><div id="weekLabel">Hành trình của mẹ và con gái</div><div class="line"></div><p id="monthText">Từng tháng, một điều kỳ diệu mới. Chọn một tháng ở phía dưới để khám phá.</p><div id="dateLabel">Chưa nhập ngày dự sinh.</div><button id="editInfo">Thiết lập thông tin</button></aside><section id="journey" aria-label="Các tháng thai kỳ"><div class="eyebrow">Chín tháng · Một hành trình</div><div class="months" id="months"></div></section></dialog>
-<dialog id="letterDialog" aria-labelledby="letterTitle"><button id="closeLetter" type="button" aria-label="Đóng thư">✕</button><div class="little">MÓN QUÀ ĐẦU TIÊN CỦA BA</div><h2 id="letterTitle">Welcome, Sunny!</h2><p><em>Gửi công chúa nhỏ của ba!</em></p><p>Thế giới này rộng lớn lắm, có hàng triệu điều thú vị đang chờ con khám phá. Và hôm nay, ba muốn dành tặng con một món quà đặc biệt để đánh dấu sự khởi đầu của hành trình ấy.</p><p><strong>Trước cả khi con cất tiếng khóc chào đời, ba đã dùng tất cả những gì mình có để tạo nên món quà đầu tiên dành tặng con. Niềm đam mê, những đêm thức trắng, đôi mắt thâm quầng và hơn hết là tình yêu thương vô bờ bến dành cho con. Ba không biết món quà này có lớn lao hay không, nhưng ba muốn con biết rằng, ngay từ khi con còn chưa nhìn thấy thế giới, đã có một người luôn mong ngóng, yêu thương và dành cả trái tim để chào đón con. Người đó chính là ba.</strong></p><p>Con gái à, cả thế giới này là của con!</p><p>Ba mong con lớn lên với thật nhiều ước mơ, sự tự tin và lòng yêu thương. Hãy tự do khám phá thế giới, theo đuổi những điều con đam mê, gặp gỡ những con người thú vị và viết nên câu chuyện cuộc đời theo cách riêng của mình.</p><p>Con là tình yêu của ba mẹ, là một sinh mệnh mới, một món quà tuyệt đẹp mà cuộc sống đã dành tặng cho gia đình mình.</p><p><strong>Sunny - mặt trời bé nhỏ của ba mẹ!</strong></p><p>Ba mẹ chọn cái tên Sunny bởi mong muốn con sẽ giống như ánh mặt trời, luôn rạng rỡ, ấm áp và mang đến niềm vui cho những người xung quanh. Sự xuất hiện của con là một niềm hạnh phúc lớn lao đối với ba mẹ, và ba tin rằng thế giới này cũng sẽ có thêm thật nhiều điều tươi đẹp khi có con.</p><p><strong>Sunny không chỉ là công chúa nhỏ của gia đình, mà còn là một mặt trời bé nhỏ được ba chính thức giới thiệu với thế giới.</strong></p><p>Ba không phải họa sĩ để vẽ nên một bức tranh thật đẹp, cũng chẳng phải nhạc sĩ để viết tặng con một bản nhạc. Ba chỉ là một Vibe Coder, nên ba chọn cách kể câu chuyện này bằng những dòng code. Từng ý tưởng, từng chi tiết trong món quà nhỏ này chính là lời chào mừng mà ba dành riêng cho con.</p><p data-story-scene>Và nhân dịp Sunny chuẩn bị xuất hiện, ba mẹ xin gửi lời chào đến tất cả cô, chú, bác, bạn bè và những người thân yêu.</p><p>Hãy cùng đồng hành và theo dõi hành trình của <strong>Mẹ Cẩm và bé Sunny</strong> nhé! Từ những ngày đầu tiên chào đời, những khoảnh khắc đáng yêu, những bước đi đầu tiên, những chuyến phiêu lưu khám phá thế giới, cho đến từng cột mốc trưởng thành của cô gái nhỏ.</p><p><strong>Chào mừng Sunny đến với thế giới!</strong></p><h2>Hey World, Get Ready!</h2><p><strong>Thế giới ơi, hãy sẵn sàng nhé!</strong></p><p>Một mặt trời bé nhỏ sắp xuất hiện, mang theo ánh nắng, và những điều kỳ diệu của riêng mình.</p><p><strong>Công chúa Sunny của chúng ta sắp bắt đầu hành trình rồi!</strong> ☀️❤️</p><p class="sunny-about-link"><a href="./about/">Câu chuyện của Sunny</a></p></dialog>
-
-<button id="angelCompanion" type="button" aria-label="Trò chuyện với Thiên thần nhỏ" aria-haspopup="dialog" aria-controls="angelChat" aria-expanded="false">
-<img class="angel-texture" alt="" width="768" height="1024" decoding="async" draggable="false" src="./assets/images/angel-texture.webp"><span class="angel-tooltip">Trò chuyện cùng thiên thần</span></button>
-<dialog id="angelChat" aria-labelledby="angelChatTitle"><header class="ac-head"><div class="ac-avatar" aria-hidden="true"></div><div><h2 id="angelChatTitle" class="ac-title">Thiên thần nhỏ</h2><div class="ac-sub" id="angelConnection">Chưa kết nối AI</div></div><button class="ac-close" type="button" aria-label="Đóng khung chat">×</button></header><div class="ac-log" role="log" aria-live="polite" aria-label="Tin nhắn"><p class="ac-message">Chào bạn! Mình là thiên thần nhỏ đồng hành cùng Sunny. ✨</p></div><div class="ac-suggestions"><button type="button">Chào thiên thần!</button><button type="button">Gửi lời chúc cho Sunny</button></div><form class="ac-form"><textarea rows="1" maxlength="4000" placeholder="Nhắn điều gì đó…" aria-label="Tin nhắn"></textarea><button class="ac-send" type="submit" aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 16-8-5 16-4-7-7-1Zm7 1 9-9"/></svg></button></form></dialog>
-
-
-
-
-
-<div id="angel-chat-backdrop" aria-hidden="true"></div>
-<section id="angel-chat-panel" aria-label="Trò chuyện với thiên thần">
- <div class="cp-log" role="log" aria-live="polite" aria-label="Tin nhắn" tabindex="0"></div>
- <p class="cp-typing" role="status" aria-label="đang trả lời..." hidden>đang trả lời<span class="cp-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span></p>
- <p class="cp-status" role="status" hidden></p>
- <label class="cp-auto-tag"><input type="checkbox"> Gọi Thiên thần</label>
- <form class="cp-form">
-  <button class="cp-settings" type="button" aria-label="Chỉnh sửa hồ sơ chat" title="Chỉnh sửa hồ sơ chat" aria-haspopup="dialog" aria-controls="angelChatProfile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M9.3 4 10 2h4l.7 2 2 .9 2-.9 2.8 2.8-.9 2 .9 2 2 .7v4l-2 .7-.9 2 .9 2-2.8 2.8-2-.9-2 .9-.7 2h-4l-.7-2-2-.9-2 .9-2.8-2.8.9-2-.9-2-2-.7v-4l2-.7.9-2-.9-2L5.3 4l2 .9 2-.9Z" transform="translate(2 0) scale(.83)"/></svg></button>
-  <textarea class="cp-input" rows="1" maxlength="1200" placeholder="Nhắn tin" aria-label="Nhắn với thiên thần" enterkeyhint="send" autocomplete="off"></textarea>
-  <button class="cp-send" type="submit" aria-label="Gửi tin nhắn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 16-8-5 16-4-7-7-1Zm7 1 9-9"/></svg></button>
- </form>
-</section>
-<dialog id="angelChatProfile" aria-labelledby="angelChatProfileTitle">
- <button class="cp-profile-close" type="button" aria-label="Đóng"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 8 8m0-8-8 8"/></svg></button>
- <h2 id="angelChatProfileTitle">Hồ sơ chat chung</h2>
- <form>
-  <label for="angelChatName">Tên hiển thị</label>
-  <input id="angelChatName" type="text" maxlength="40" autocomplete="off" placeholder="Nhập tên của bạn">
-  <label for="angelChatDescription">Giới thiệu ngắn (công khai, tuỳ chọn)</label>
-  <input id="angelChatDescription" type="text" maxlength="80" autocomplete="off" placeholder="Ví dụ: Bạn của Sunny">
-  <p class="cp-profile-error" role="alert"></p>
-  <div class="cp-profile-actions">
-   <button class="cp-profile-anonymous" type="button">Dùng tên khách</button>
-   <button type="submit">Lưu</button>
+<body>
+  <audio id="sunnyMusic" autoplay preload="none" loop src="./assets/audio/ngay-con-den.mp3"></audio>
+  <main id="scene" aria-label="Thế giới của mẹ và bé, chạm vào bụng mẹ để tương tác">
+    <div id="backdrop"></div>
+    <canvas id="gpu" aria-hidden="true"></canvas><canvas id="soft" aria-hidden="true"></canvas><canvas id="overlay"
+      aria-hidden="true"></canvas>
+    <div id="threeFX" aria-hidden="true"></div>
+    <div id="sunrise" aria-hidden="true">
+      <i class="sun-rays"></i><i class="sun-orb"></i>
+    </div>
+    <div id="shade"></div>
+    <section id="introCopy" aria-live="polite">
+      <div id="introIndex">01 / 04</div>
+      <h2 id="introTitle">Hạt mầm ánh sáng</h2>
+      <div id="introLine">Mọi điều kỳ diệu bắt đầu từ một điểm sáng.</div>
+      <div id="introProgress"><span></span></div>
+    </section>
+    <dialog id="infoDialog">
+      <form id="infoForm">
+        <h2>Thế giới của con gái yêu</h2>
+        <p>
+          Nhập tên gọi và ngày dự sinh để trang tự tính tuổi thai ước tính.
+          Thông tin chỉ lưu trên trình duyệt này.
+        </p>
+        <label for="babyName">Tên gọi của con gái</label><input id="babyName" maxlength="40"
+          placeholder="Ví dụ: Công chúa nhỏ" /><label for="dueDate">Ngày dự sinh</label><input id="dueDate"
+          type="date" />
+        <div class="formActions">
+          <button id="closeInfo" type="button">Đóng</button><button class="primary" type="submit">Lưu thông tin</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" role="status" aria-live="polite">
+      Sunny vừa khẽ cử động...
+    </div>
+    <div id="status">Đang thắp sáng thế giới nhỏ...</div>
+    <div id="fallbackMessage">
+      Không thể khởi tạo khung cảnh. Hãy thử tải lại tệp hoặc mở bằng Chrome /
+      Edge.
+    </div>
+  </main>
+  <div id="prologue" aria-label="Lời chào gửi Sunny">
+    <div class="intro-photo-fill"></div>
+    <div class="intro-photo"></div>
+    <div id="intro-tint"></div>
+    <div id="intro-sun"></div>
+    <canvas id="intro-space" aria-hidden="true"></canvas>
+    <div id="intro-shade"></div>
+    <div class="intro-mast"></div>
+    <div id="credits-viewport">
+      <div id="credits-track"></div>
+    </div>
+    <div id="intro-controls">
+      <button id="openNow" type="button">Bỏ qua</button>
+    </div>
+    <div id="intro-progress"><i></i></div>
   </div>
- </form>
-</dialog>
-<button type="button" id="angelSpeech" aria-hidden="true" tabindex="-1" disabled></button>
+  <div id="intro-flash" aria-hidden="true"></div>
+  <div id="scene-curtain" aria-hidden="true"></div>
+  <div id="storyWords" aria-live="polite">
+    <div id="storyVerse"></div>
+  </div>
+  <footer id="cinemaFooter">
+    <div class="dedication">
+      <h1 id="dedicationTitle">
+        <span class="welcome-label">Welcome,</span><span class="sunny-name">Sunny!</span>
+      </h1>
+      <div class="sunny-subtitle">Mặt trời bé nhỏ của ba mẹ</div>
+      <!-- SUNNY AGE: edit these two sample numbers directly. -->
+      <div class="sunny-age">
+        <span>8</span> tháng <span class="age-dot" aria-hidden="true">·</span>
+        <span>12</span> ngày
+      </div>
+    </div>
+    <div id="footerCaption">
+      <span id="chapterLine">Một hạt sáng, một phép màu...</span><span id="chapterDetail"></span>
+    </div>
+    <div id="footerActions">
+      <button id="journalButton" hidden>
+        Hành trình của con <span>⌄</span></button><button id="fullscreenButton" title="Toàn màn hình"
+        aria-label="Toàn màn hình">
+        ⛶
+      </button>
+    </div>
+    <div id="hud">
+      <div class="top">
+        <div class="brand">The miracle of life</div>
+        <div class="actions">
+          <button id="skip">Bỏ qua</button><button id="replay" hidden title="Xem lại mở đầu">
+            <svg viewBox="0 0 16 16">
+              <path d="M2 7a6 6 0 1 1 1 5M2 2v5h5" />
+            </svg>Xem lại
+          </button>
+        </div>
+      </div>
+      <div class="bottom">
+        <span class="chapter" id="chapter">01 / Khởi nguồn</span><span id="hint">Một hạt sáng, một phép
+          màu...</span><span id="mode"></span>
+      </div>
+    </div>
+  </footer>
+  <button type="button" id="sunnySound" class="sound-toggle" aria-label="Bật âm thanh" title="Bật âm thanh">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4z" />
+      <path class="sound-waves" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14" />
+      <path class="sound-off" d="m15 9 6 6m0-6-6 6" />
+    </svg>
+  </button>
+  <dialog id="journalDialog">
+    <div class="journalHead">
+      <span class="little">CHÍN THÁNG YÊU THƯƠNG</span><button id="closeJournal" aria-label="Đóng">×</button>
+    </div>
+    <section id="story" aria-label="Lời nhắn của cha mẹ">
+      <div class="eyebrow">Một thế giới nhỏ dành cho con gái</div>
+      <h2 id="heroTitle">Công chúa nhỏ<br />của ba mẹ</h2>
+      <p>
+        Con gái yêu, mỗi nhịp tim và mỗi lần con khẽ đạp là một phép màu. Ba
+        mẹ đang chờ ngày được ôm con vào lòng.
+      </p>
+    </section>
+    <aside id="milestone" aria-label="Hành trình thai kỳ">
+      <div class="eyebrow">Nhật ký chờ công chúa</div>
+      <div id="monthLabel">9 tháng yêu thương</div>
+      <div id="weekLabel">Hành trình của mẹ và con gái</div>
+      <div class="line"></div>
+      <p id="monthText">
+        Từng tháng, một điều kỳ diệu mới. Chọn một tháng ở phía dưới để khám
+        phá.
+      </p>
+      <div id="dateLabel">Chưa nhập ngày dự sinh.</div>
+      <button id="editInfo">Thiết lập thông tin</button>
+    </aside>
+    <section id="journey" aria-label="Các tháng thai kỳ">
+      <div class="eyebrow">Chín tháng · Một hành trình</div>
+      <div class="months" id="months"></div>
+    </section>
+  </dialog>
+  <dialog id="letterDialog" aria-labelledby="letterTitle">
+    <button id="closeLetter" type="button" aria-label="Đóng thư">✕</button>
+    <div class="little">MÓN QUÀ ĐẦU TIÊN CỦA BA HƯNG</div>
+    <h2 id="letterTitle">Welcome, Sunny!</h2>
+    <p><em>Gửi công chúa nhỏ của ba!</em></p>
+    <p>
+      Thế giới này rộng lớn lắm, có hàng triệu điều thú vị đang chờ con khám
+      phá. Và hôm nay, ba muốn dành tặng con một món quà đặc biệt để đánh dấu
+      sự khởi đầu của hành trình ấy.
+    </p>
+    <p>
+      <strong>Trước cả khi con cất tiếng khóc chào đời, ba đã dùng tất cả những gì
+        mình có để tạo nên món quà đầu tiên dành tặng con. Niềm đam mê, những
+        đêm thức trắng, đôi mắt thâm quầng và hơn hết là tình yêu thương vô bờ
+        bến dành cho con. Ba không biết món quà này có lớn lao hay không,
+        nhưng ba muốn con biết rằng, ngay từ khi con còn chưa nhìn thấy thế
+        giới, đã có một người luôn mong ngóng, yêu thương và dành cả trái tim
+        để chào đón con. </strong <strong>Người đó chính là ba. </strong>
+    </p>
 
+    <p>Con gái à, cả thế giới này là của con!</p>
+    <p>
+      Ba mong con lớn lên với thật nhiều ước mơ, sự tự tin và lòng yêu thương.
+      Hãy tự do khám phá thế giới, theo đuổi những điều con đam mê, gặp gỡ
+      những con người thú vị và viết nên câu chuyện cuộc đời theo cách riêng
+      của mình.
+    </p>
+    <p>
+      Con là tình yêu của ba mẹ, là một sinh mệnh mới, một món quà tuyệt đẹp
+      mà cuộc sống đã dành tặng cho gia đình mình.
+    </p>
+    <p><strong>Sunny - mặt trời bé nhỏ của ba mẹ!</strong></p>
+    <p>
+      Ba mẹ chọn cái tên Sunny bởi mong muốn con sẽ giống như ánh mặt trời,
+      luôn rạng rỡ, ấm áp và mang đến niềm vui cho những người xung quanh. Sự
+      xuất hiện của con là một niềm hạnh phúc lớn lao đối với ba mẹ, và ba tin
+      rằng thế giới này cũng sẽ có thêm thật nhiều điều tươi đẹp khi có con.
+    </p>
+    <p>
+      <strong>Sunny không chỉ là công chúa nhỏ của gia đình, mà còn là một mặt trời
+        bé nhỏ được ba chính thức giới thiệu với thế giới.</strong>
+    </p>
+    <p>
+      Ba không phải họa sĩ để vẽ nên một bức tranh thật đẹp, cũng chẳng phải
+      nhạc sĩ để viết tặng con một bản nhạc. Ba chỉ là một Vibe Coder, nên ba
+      chọn cách kể câu chuyện này bằng những dòng code. Từng ý tưởng, từng chi
+      tiết trong món quà nhỏ này chính là lời chào mừng mà ba dành riêng cho
+      con.
+    </p>
+    <p data-story-scene>
+      Và nhân dịp Sunny chuẩn bị xuất hiện, ba mẹ xin gửi lời chào đến tất cả
+      cô, chú, bác, bạn bè và những người thân yêu.
+    </p>
+    <p>
+      Hãy cùng đồng hành và theo dõi hành trình của
+      <strong>Mẹ Cẩm và bé Sunny</strong> nhé! Từ những ngày đầu tiên chào
+      đời, những khoảnh khắc đáng yêu, những bước đi đầu tiên, những chuyến
+      phiêu lưu khám phá thế giới, cho đến từng cột mốc trưởng thành của cô
+      gái nhỏ.
+    </p>
+    <p><strong>Chào mừng Sunny đến với thế giới!</strong></p>
+    <div class="letter-story-block">
+      <h2>Hey World, Get Ready!</h2>
+      <p><strong>Thế giới ơi, hãy sẵn sàng nhé!</strong></p>
+    </div>
+    <p>
+      Một mặt trời bé nhỏ sắp xuất hiện, mang theo ánh nắng, và những điều kỳ
+      diệu của riêng mình.
+    </p>
+    <p>
+      <strong>Công chúa Sunny của chúng ta sắp bắt đầu hành trình rồi!</strong>
+      ☀️❤️
+    </p>
+    <p class="sunny-about-link">
+      <a href="./about/">Câu chuyện của Sunny</a>
+    </p>
+  </dialog>
 
+  <button id="angelCompanion" type="button" aria-label="Trò chuyện với Thiên thần nhỏ" aria-haspopup="dialog"
+    aria-controls="angelChat" aria-expanded="false">
+    <img class="angel-texture" alt="" width="768" height="1024" decoding="async" draggable="false"
+      src="./assets/images/angel-texture.webp" /><span class="angel-tooltip">Trò chuyện cùng thiên thần</span>
+  </button>
+  <dialog id="angelChat" aria-labelledby="angelChatTitle">
+    <header class="ac-head">
+      <div class="ac-avatar" aria-hidden="true"></div>
+      <div>
+        <h2 id="angelChatTitle" class="ac-title">Thiên thần nhỏ</h2>
+        <div class="ac-sub" id="angelConnection">Chưa kết nối AI</div>
+      </div>
+      <button class="ac-close" type="button" aria-label="Đóng khung chat">
+        ×
+      </button>
+    </header>
+    <div class="ac-log" role="log" aria-live="polite" aria-label="Tin nhắn">
+      <p class="ac-message">
+        Chào bạn! Mình là thiên thần nhỏ đồng hành cùng Sunny. ✨
+      </p>
+    </div>
+    <div class="ac-suggestions">
+      <button type="button">Chào thiên thần!</button><button type="button">Gửi lời chúc cho Sunny</button>
+    </div>
+    <form class="ac-form">
+      <textarea rows="1" maxlength="4000" placeholder="Nhắn điều gì đó…" aria-label="Tin nhắn"></textarea><button
+        class="ac-send" type="submit" aria-label="Gửi tin nhắn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="m4 12 16-8-5 16-4-7-7-1Zm7 1 9-9" />
+        </svg>
+      </button>
+    </form>
+  </dialog>
 
-
-<div id="sunnyWorldTint" aria-hidden="true"></div>
-<div id="sunnyWorldMarks" aria-label="Những dấu ấn trong vườn Sunny"></div>
-<div id="sunnyBirthday" hidden aria-hidden="true"></div>
-<div id="swTools" aria-label="Vũ trụ yêu thương">
-<button id="letterButton" type="button" aria-controls="letterDialog" aria-haspopup="dialog" aria-label="Thư ba gửi Sunny" title="Thư ba gửi Sunny"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></button>
-<button id="swEye" type="button" aria-pressed="false" aria-label="Hiện quà trong không gian" title="Hiện quà trong không gian"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.7"/><path class="sw-eye-slash" d="m3 3 18 18"/></svg></button>
-<button id="sunnyWorldEntry" type="button" aria-controls="sunnyWorld" aria-haspopup="dialog" aria-label="Gửi quà cho Sunny" title="Gửi quà cho Sunny"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8C5 9 5 2 9 3c2 .4 3 5 3 5ZM12 8c7 1 7-6 3-5-2 .4-3 5-3 5Z"/></svg><span id="swEntryLabel" class="sw-sr">Gửi quà cho Sunny</span></button>
-</div><aside id="swPeek" hidden aria-label="Chi tiết món quà"><button id="swPeekClose" type="button" aria-label="Đóng">×</button><div id="swPeekContent"></div><button id="swPeekMore" type="button">Xem thêm <span>›</span></button></aside><div id="swSceneNotice" role="status" hidden></div>
-<section id="sunnyWorld" role="dialog" aria-modal="true" aria-labelledby="swTitle" aria-hidden="true" inert>
- <div class="sw-shell" id="swDialogPanel">
-  <header class="sw-header"><div class="sw-identity"><p class="sw-kicker" id="swKicker">VŨ TRỤ YÊU THƯƠNG</p><h2 id="swTitle">Vũ trụ yêu thương</h2><p id="swSubtitle" class="sw-sub">Nơi mỗi yêu thương hóa thành một điều kỳ diệu.</p></div><div class="sw-dialog-actions">
-    <button id="swResize" class="sw-iconbtn" type="button" aria-label="Mở rộng hộp thoại" title="Mở rộng hộp thoại" aria-controls="swDialogPanel">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path class="sw-expand-icon" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>
-        <path class="sw-shrink-icon" d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4"/>
+  <div id="angel-chat-backdrop" aria-hidden="true"></div>
+  <section id="angel-chat-panel" aria-label="Trò chuyện với thiên thần">
+    <div class="cp-log" role="log" aria-live="polite" aria-label="Tin nhắn" tabindex="0"></div>
+    <p class="cp-typing" role="status" aria-label="đang trả lời..." hidden>
+      đang trả lời<span class="cp-typing-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </p>
+    <p class="cp-status" role="status" hidden></p>
+    <label class="cp-auto-tag"><input type="checkbox" /> Gọi Thiên thần</label>
+    <form class="cp-form">
+      <button class="cp-settings" type="button" aria-label="Chỉnh sửa hồ sơ chat" title="Chỉnh sửa hồ sơ chat"
+        aria-haspopup="dialog" aria-controls="angelChatProfile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M9.3 4 10 2h4l.7 2 2 .9 2-.9 2.8 2.8-.9 2 .9 2 2 .7v4l-2 .7-.9 2 .9 2-2.8 2.8-2-.9-2 .9-.7 2h-4l-.7-2-2-.9-2 .9-2.8-2.8.9-2-.9-2-2-.7v-4l2-.7.9-2-.9-2L5.3 4l2 .9 2-.9Z"
+            transform="translate(2 0) scale(.83)" />
+        </svg>
+      </button>
+      <textarea class="cp-input" rows="1" maxlength="1200" placeholder="Nhắn tin" aria-label="Nhắn với thiên thần"
+        enterkeyhint="send" autocomplete="off"></textarea>
+      <button class="cp-send" type="submit" aria-label="Gửi tin nhắn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="m4 12 16-8-5 16-4-7-7-1Zm7 1 9-9" />
+        </svg>
+      </button>
+    </form>
+  </section>
+  <dialog id="angelChatProfile" aria-labelledby="angelChatProfileTitle">
+    <button class="cp-profile-close" type="button" aria-label="Đóng">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 8 8m0-8-8 8" />
       </svg>
     </button>
-    <button id="swClose" class="sw-iconbtn" aria-label="Đóng" type="button">✕</button>
-  </div></header>
-  <nav id="swNav" class="sw-nav" aria-label="Khám phá"></nav>
-  <div id="swMain" class="sw-main" role="region" aria-label="Quà của Sunny"></div>
-  
- </div><div id="swToast" class="sw-toast" role="status" hidden></div>
-</section>
+    <h2 id="angelChatProfileTitle">Hồ sơ chat chung</h2>
+    <form>
+      <label for="angelChatName">Tên hiển thị</label>
+      <input id="angelChatName" type="text" maxlength="40" autocomplete="off" placeholder="Nhập tên của bạn" />
+      <label for="angelChatDescription">Giới thiệu ngắn (công khai, tuỳ chọn)</label>
+      <input id="angelChatDescription" type="text" maxlength="80" autocomplete="off"
+        placeholder="Ví dụ: Bạn của Sunny" />
+      <p class="cp-profile-error" role="alert"></p>
+      <div class="cp-profile-actions">
+        <button class="cp-profile-anonymous" type="button">
+          Dùng tên khách
+        </button>
+        <button type="submit">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+  <button type="button" id="angelSpeech" aria-hidden="true" tabindex="-1" disabled></button>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<nav id="sunnySocial" aria-label="Theo dõi Sunny trên mạng xã hội">
-  <div class="ss-channel ss-tiktok">
-    <a class="ss-icon" data-social="tiktok" __TIKTOK_ATTR__ aria-label="Kênh TikTok của Sunny" title="TikTok của Sunny" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z" fill="#58e5e4" transform="translate(-.85 .35)"/><path d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z" fill="#ff6594" transform="translate(.65 .65)"/><path d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z" fill="currentColor"/></svg>
-    </a>
-    <a class="ss-follow" data-social="tiktok" __TIKTOK_ATTR__ aria-label="Theo dõi Sunny trên TikTok" title="Theo dõi trên TikTok" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">Follow</a>
+  <div id="sunnyWorldTint" aria-hidden="true"></div>
+  <div id="sunnyWorldMarks" aria-label="Những dấu ấn trong vườn Sunny"></div>
+  <div id="sunnyBirthday" hidden aria-hidden="true"></div>
+  <div id="swTools" aria-label="Vũ trụ yêu thương">
+    <button id="letterButton" type="button" aria-controls="letterDialog" aria-haspopup="dialog"
+      aria-label="Thư ba gửi Sunny" title="Thư ba gửi Sunny">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m4 7 8 6 8-6" />
+      </svg>
+    </button>
+    <button id="swEye" type="button" aria-pressed="false" aria-label="Hiện quà trong không gian"
+      title="Hiện quà trong không gian">
+      <svg viewBox="0 0 24 24">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="2.7" />
+        <path class="sw-eye-slash" d="m3 3 18 18" />
+      </svg>
+    </button>
+    <button id="sunnyWorldEntry" type="button" aria-controls="sunnyWorld" aria-haspopup="dialog"
+      aria-label="Gửi quà cho Sunny" title="Gửi quà cho Sunny">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="8" width="18" height="4" rx="1" />
+        <path d="M5 12v9h14v-9M12 8v13M12 8C5 9 5 2 9 3c2 .4 3 5 3 5ZM12 8c7 1 7-6 3-5-2 .4-3 5-3 5Z" />
+      </svg><span id="swEntryLabel" class="sw-sr">Gửi quà cho Sunny</span>
+    </button>
   </div>
-  <div class="ss-channel ss-facebook">
-    <a class="ss-icon" data-social="facebook" __FACEBOOK_ATTR__ aria-label="Kênh Facebook của Sunny" title="Facebook của Sunny" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.8 23V14.2h3l.46-3.45H13.8V8.54c0-1 .28-1.69 1.74-1.69h1.85V3.77c-.32-.05-1.42-.14-2.7-.14-2.67 0-4.5 1.63-4.5 4.63v2.5H7.2v3.45h2.99V23Z" fill="#fff"/></svg>
-    </a>
-    <a class="ss-follow" data-social="facebook" __FACEBOOK_ATTR__ aria-label="Theo dõi Sunny trên Facebook" title="Theo dõi trên Facebook" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">Follow</a>
-  </div>
-  <div id="sunnySocialNote" role="status" aria-live="polite" hidden></div>
-</nav>
+  <aside id="swPeek" hidden aria-label="Chi tiết món quà">
+    <button id="swPeekClose" type="button" aria-label="Đóng">×</button>
+    <div id="swPeekContent"></div>
+    <button id="swPeekMore" type="button">Xem thêm <span>›</span></button>
+  </aside>
+  <div id="swSceneNotice" role="status" hidden></div>
+  <section id="sunnyWorld" role="dialog" aria-modal="true" aria-labelledby="swTitle" aria-hidden="true" inert>
+    <div class="sw-shell" id="swDialogPanel">
+      <header class="sw-header">
+        <div class="sw-identity">
+          <p class="sw-kicker" id="swKicker">VŨ TRỤ YÊU THƯƠNG</p>
+          <h2 id="swTitle">Vũ trụ yêu thương</h2>
+          <p id="swSubtitle" class="sw-sub">
+            Nơi mỗi yêu thương hóa thành một điều kỳ diệu.
+          </p>
+        </div>
+        <div class="sw-dialog-actions">
+          <button id="swResize" class="sw-iconbtn" type="button" aria-label="Mở rộng hộp thoại"
+            title="Mở rộng hộp thoại" aria-controls="swDialogPanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path class="sw-expand-icon" d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4" />
+              <path class="sw-shrink-icon" d="M4 8h4V4m12 4h-4V4M4 16h4v4m12-4h-4v4" />
+            </svg>
+          </button>
+          <button id="swClose" class="sw-iconbtn" aria-label="Đóng" type="button">
+            ✕
+          </button>
+        </div>
+      </header>
+      <nav id="swNav" class="sw-nav" aria-label="Khám phá"></nav>
+      <div id="swMain" class="sw-main" role="region" aria-label="Quà của Sunny"></div>
+    </div>
+    <div id="swToast" class="sw-toast" role="status" hidden></div>
+  </section>
 
+  <nav id="sunnySocial" aria-label="Theo dõi Sunny trên mạng xã hội">
+    <div class="ss-channel ss-tiktok">
+      <a class="ss-icon" data-social="tiktok" __TIKTOK_ATTR__ aria-label="Kênh TikTok của Sunny"
+        title="TikTok của Sunny" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z"
+            fill="#58e5e4" transform="translate(-.85 .35)" />
+          <path
+            d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z"
+            fill="#ff6594" transform="translate(.65 .65)" />
+          <path
+            d="M14 2h3.2c.2 2.9 1.9 4.6 4.8 4.9v3.3a8.3 8.3 0 0 1-4.8-1.7v7a6.4 6.4 0 1 1-6.4-6.4h1v3.4a3 3 0 1 0 2.2 3V2Z"
+            fill="currentColor" />
+        </svg>
+      </a>
+      <a class="ss-follow" data-social="tiktok" __TIKTOK_ATTR__ aria-label="Theo dõi Sunny trên TikTok"
+        title="Theo dõi trên TikTok" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">Follow</a>
+    </div>
+    <div class="ss-channel ss-facebook">
+      <a class="ss-icon" data-social="facebook" __FACEBOOK_ATTR__ aria-label="Kênh Facebook của Sunny"
+        title="Facebook của Sunny" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M13.8 23V14.2h3l.46-3.45H13.8V8.54c0-1 .28-1.69 1.74-1.69h1.85V3.77c-.32-.05-1.42-.14-2.7-.14-2.67 0-4.5 1.63-4.5 4.63v2.5H7.2v3.45h2.99V23Z"
+            fill="#fff" />
+        </svg>
+      </a>
+      <a class="ss-follow" data-social="facebook" __FACEBOOK_ATTR__ aria-label="Theo dõi Sunny trên Facebook"
+        title="Theo dõi trên Facebook" target="_blank" rel="noopener noreferrer" tabindex="0" role="link">Follow</a>
+    </div>
+    <div id="sunnySocialNote" role="status" aria-live="polite" hidden></div>
+  </nav>
 
-<noscript><article id="sunny-static"><header><h1>Sunny - Mặt trời bé nhỏ của ba mẹ</h1><p>Thế giới yêu thương dành cho Sunny, món quà đầu tiên của ba mẹ gửi đến con gái.</p></header><img src="./assets/images/share-art.jpg" alt="Hoa sen bảy sắc trên mặt nước, mẹ ôm bong bóng ánh sáng chứa Sunny" width="1199" height="675"><p>Ghé thăm câu chuyện của Sunny và những lời yêu thương dành cho bé. Bật JavaScript để khám phá hoa sen, trò chuyện với thiên thần và gửi quà.</p><a href="./about/">Đọc câu chuyện của Sunny</a></article></noscript>
-</body></html>
+  <noscript>
+    <article id="sunny-static">
+      <header>
+        <h1>Sunny - Mặt trời bé nhỏ của ba mẹ</h1>
+        <p>
+          Thế giới yêu thương dành cho Sunny, món quà đầu tiên của ba mẹ gửi
+          đến con gái.
+        </p>
+      </header>
+      <img src="./assets/images/share-art.jpg" alt="Hoa sen bảy sắc trên mặt nước, mẹ ôm bong bóng ánh sáng chứa Sunny"
+        width="1199" height="675" />
+      <p>
+        Ghé thăm câu chuyện của Sunny và những lời yêu thương dành cho bé. Bật
+        JavaScript để khám phá hoa sen, trò chuyện với thiên thần và gửi quà.
+      </p>
+      <a href="./about/">Đọc câu chuyện của Sunny</a>
+    </article>
+  </noscript>
+</body>
+
+</html>

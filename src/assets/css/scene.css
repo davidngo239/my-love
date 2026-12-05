@@ -392,15 +392,37 @@ body.prologue-active #cinemaFooter>.sound-toggle{pointer-events:none!important}
 
 /* Original V66 cascade: id="v37-cinematic-handoff" */
 
-/* One fixed audio control, above both views, without a visible container. */
-#sunnySound{position:fixed!important;inset:auto max(10px,calc(env(safe-area-inset-right) + 6px)) max(12px,calc(env(safe-area-inset-bottom) + 8px)) auto!important;z-index:40!important;display:grid!important;place-items:center;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;color:#ffe6c8!important;opacity:.76;transform:none!important;pointer-events:auto;cursor:pointer;transition:opacity .2s ease,bottom .5s ease!important}
-body.prologue-active #sunnySound{bottom:max(33px,calc(env(safe-area-inset-bottom) + 23px))!important}
-body.story-done:not(.prologue-active) #sunnySound{inset:max(52px,calc(env(safe-area-inset-top,0px) + 44px)) max(18px,env(safe-area-inset-right,0px)) auto auto!important}
-@media(max-width:700px){body.story-done:not(.prologue-active) #sunnySound{right:max(8px,env(safe-area-inset-right,0px))!important}}
+/* Keep the audio control in the same corner throughout the story. */
+#sunnySound {
+ position: fixed !important;
+ inset: auto calc(env(safe-area-inset-right, 0px) + 8px) calc(env(safe-area-inset-bottom, 0px) + 8px) auto !important;
+ z-index: 40 !important;
+ display: grid !important;
+ place-items: center;
+ width: 32px !important;
+ height: 32px !important;
+ min-width: 0 !important;
+ min-height: 0 !important;
+ padding: 0 !important;
+ margin: 0 !important;
+ border: 0 !important;
+ border-radius: 0 !important;
+ background: transparent !important;
+ box-shadow: none !important;
+ backdrop-filter: none !important;
+ color: #ffe6c8 !important;
+ opacity: .76;
+ transform: none !important;
+ pointer-events: auto;
+ cursor: pointer;
+ transition: opacity .2s ease !important;
+}
 #sunnySound:hover,#sunnySound:focus-visible{opacity:1;background:transparent!important}
 #sunnySound:focus-visible{outline:1px dashed #ffe6c888;outline-offset:1px}
 #sunnySound svg{width:16px!important;height:16px!important;stroke-width:1.6!important;display:block!important}
-#sunnySound[hidden]{display:none!important}
+#sunnySound .sound-off,#sunnySound.muted .sound-waves{display:none}
+#sunnySound.muted .sound-off{display:block}
+#sunnySound.muted{opacity:.55}
 /* Visibility changes only after the full opacity dissolve, not at its beginning. */
 #prologue,#prologue.quick-close{opacity:0;visibility:hidden;transition:opacity 3.2s cubic-bezier(.38,0,.32,1),visibility 0s linear 3.2s!important;pointer-events:none;will-change:opacity}
 body.prologue-active #prologue{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s!important;pointer-events:auto}
@@ -412,7 +434,6 @@ body.prologue-active #cinemaFooter{opacity:0!important;pointer-events:none}
 #cinemaFooter .dedication,#footerCaption{opacity:0!important;transition:opacity 2.5s cubic-bezier(.33,0,.2,1)!important}
 body.story-done #cinemaFooter .dedication{opacity:1!important;transition:opacity 2.5s cubic-bezier(.33,0,.2,1) .15s!important}
 body.story-done #footerCaption{opacity:1!important;transition:opacity 2.6s cubic-bezier(.33,0,.2,1) .55s!important}
-@media(max-width:700px){#sunnySound{right:max(6px,calc(env(safe-area-inset-right) + 3px))!important}}
 @media(prefers-reduced-motion:reduce){#prologue,#prologue.quick-close{transition:opacity .25s linear,visibility 0s linear .25s!important}body.prologue-active #prologue{transition:opacity .25s linear,visibility 0s!important}#scene-curtain,#scene-curtain.cover,#cinemaFooter,#cinemaFooter .dedication,#footerCaption,body.story-done #cinemaFooter .dedication,body.story-done #footerCaption{transition:opacity .25s linear!important}}
 
 /* Keep the longer paragraphs in the letter readable in a single view. */
@@ -421,12 +442,14 @@ body.story-done #footerCaption{opacity:1!important;transition:opacity 2.6s cubic
  line-height: 1.48;
  text-wrap: pretty;
 }
-#storyVerse > :is(p, h2) {
+#storyVerse :is(p, h2) {
  margin: 0;
  font: inherit;
  white-space: normal;
 }
-#storyVerse > h2 { font-weight: 600; }
+#storyVerse h2 { font-weight: 600; }
+#storyVerse .letter-story-block { white-space: normal; line-height: 1.3; }
+#storyVerse .letter-story-block > p { margin-top: .14em; }
 
 /* Original V66 cascade: id="v38-limb-rig" */
 

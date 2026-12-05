@@ -77,14 +77,20 @@ music.volume = .64;
 const soundButton = $('sunnySound');
 function syncMusicButton() {
  audioOn = !music.paused && !music.muted;
- soundButton.hidden = !music.paused;
+ const label = audioOn ? 'Tắt âm thanh' : 'Bật âm thanh';
+ soundButton.setAttribute('aria-label', label);
+ soundButton.title = label;
+ soundButton.classList.toggle('muted', music.muted);
 }
-soundButton.addEventListener('click', () => playMusic());
+soundButton.addEventListener('click', () => {
+ music.muted = !music.paused && !music.muted;
+ if (music.muted) syncMusicButton();
+ else playMusic();
+});
 async function playMusic(restart = false) {
  try {
   if (restart) music.currentTime = 0;
-  music.muted = false;
-  await music.play();
+  if (!music.muted) await music.play();
  } catch {
   // The browser may require a user gesture before playing audio.
  }
@@ -93,7 +99,7 @@ async function playMusic(restart = false) {
 for (const event of ['play', 'pause', 'volumechange', 'ended']) music.addEventListener(event, syncMusicButton);
 syncMusicButton();
 function unlockMusic(event) {
- if (event.isTrusted && music.paused && !event.target.closest?.('#sunnySound')) playMusic();
+ if (event.isTrusted && !music.muted && music.paused && !event.target.closest?.('#sunnySound')) playMusic();
 }
 for(const event of ['pointerup','click','touchend','keydown'])document.addEventListener(event,unlockMusic,{capture:true,passive:true});
 
@@ -148,7 +154,7 @@ fx.globalCompositeOperation='source-over';}
 let threeDraw = null;
 let storyCurrent = null;
 const letter = $('letterDialog');
-const letterBlocks = [...letter.querySelectorAll(':scope > h2, :scope > p:not(.sunny-about-link)')];
+const letterBlocks = [...letter.querySelectorAll(':scope > :is(h2, p:not(.sunny-about-link), .letter-story-block)')];
 const sceneStart = letterBlocks.indexOf(letter.querySelector('[data-story-scene]'));
 const prologueCards = letterTimeline(letterBlocks.slice(0, sceneStart));
 const sceneCards = letterTimeline(letterBlocks.slice(sceneStart));
@@ -222,6 +228,21 @@ function createIntroCanvas(cv){let c=cv.getContext('2d');$('#prologue').dataset.
 function drawIntroSpace(t){if(reduced)return;if(!introRenderer)introRenderer=createIntroRenderer();let cv=$('#intro-space'),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.5);let pw=Math.round(w*d),ph=Math.round(h*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}introRenderer(t,w,h,d);}
 
 let prologueStart = 0, prologueOn = false, prologueCurrent = null;
+function appendLetterCover(view, title) {
+ const kicker = document.createElement('div');
+ kicker.className = 'credit-kicker';
+ kicker.textContent = letter.querySelector('#letterTitle + p').textContent;
+
+ const emphasis = document.createElement('strong');
+ emphasis.append(...title.childNodes);
+ title.append(emphasis);
+
+ const sign = document.createElement('p');
+ sign.className = 'credit-sign';
+ sign.textContent = document.querySelector('#cinemaFooter .sunny-subtitle').textContent + '.';
+ view.append(kicker, title, sign);
+}
+
 function showPrologueCard(time) {
  const card = letterCardAt(prologueCards, time);
  if (card !== prologueCurrent) {
@@ -231,7 +252,8 @@ function showPrologueCard(time) {
   view.classList.toggle('credit-long', card.long);
   const block = copyLetterBlock(card);
   block.classList.add(block.tagName === 'H2' ? 'credit-title' : 'credit-verse');
-  view.append(block);
+  if (card.block.id === 'letterTitle') appendLetterCover(view, block);
+  else view.append(block);
   creditsTrack.replaceChildren(view);
  }
  const view = creditsTrack.firstElementChild;
