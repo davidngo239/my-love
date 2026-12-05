@@ -76,6 +76,9 @@ body.story-done:not(.prologue-active) #openNow{display:none!important}
  body.story-done #cinemaFooter .sunny-subtitle{font-size:14px!important;white-space:normal!important}
  body.story-done #cinemaFooter .sunny-age{font-size:10px!important}
  body.story-done #angel-chat-panel .cp-log{max-height:min(30dvh,150px);padding:5px 4px 5px 2px}
+ body.story-done:not(.prologue-active) #hud{
+  inset:max(7px,env(safe-area-inset-top,0px)) auto auto max(50px,calc(env(safe-area-inset-left,0px) + 45px))!important;
+ }
  #sunnyWorld{padding:6px!important}#sunnyWorld .sw-shell{max-height:90dvh!important}
  body.story-done #footerCaption{display:none!important}
 }

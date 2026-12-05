@@ -337,7 +337,6 @@ body.story-done #cinemaFooter .dedication,body.story-done #footerCaption{transit
 #storyWords{transition:none!important}
 #intro-controls .sound-toggle,#hud .sound-toggle{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:38px;height:38px;min-height:0!important;min-width:0;padding:0!important;border:1px solid #ffdfb34a!important;border-radius:50%!important;background:#23152d45!important;color:#ffe5bd!important;box-shadow:none!important;backdrop-filter:blur(8px)!important;pointer-events:auto;cursor:pointer}
 .sound-toggle svg{width:19px!important;height:19px!important;display:block!important;flex:none;fill:none!important;stroke:currentColor!important}
-.sound-toggle .sound-off{display:none}.sound-toggle.muted .sound-off{display:block}.sound-toggle.muted .sound-waves{display:none}
 #intro-controls{gap:12px!important;flex-wrap:nowrap!important}
 #hud .actions{align-items:center!important}
 #intro-controls .sound-toggle:hover,#hud .sound-toggle:hover{background:#ffdfb32c!important}
@@ -401,7 +400,7 @@ body.story-done:not(.prologue-active) #sunnySound{inset:max(52px,calc(env(safe-a
 #sunnySound:hover,#sunnySound:focus-visible{opacity:1;background:transparent!important}
 #sunnySound:focus-visible{outline:1px dashed #ffe6c888;outline-offset:1px}
 #sunnySound svg{width:16px!important;height:16px!important;stroke-width:1.6!important;display:block!important}
-#sunnySound.muted{opacity:.55}
+#sunnySound[hidden]{display:none!important}
 /* Visibility changes only after the full opacity dissolve, not at its beginning. */
 #prologue,#prologue.quick-close{opacity:0;visibility:hidden;transition:opacity 3.2s cubic-bezier(.38,0,.32,1),visibility 0s linear 3.2s!important;pointer-events:none;will-change:opacity}
 body.prologue-active #prologue{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s!important;pointer-events:auto}
@@ -415,6 +414,19 @@ body.story-done #cinemaFooter .dedication{opacity:1!important;transition:opacity
 body.story-done #footerCaption{opacity:1!important;transition:opacity 2.6s cubic-bezier(.33,0,.2,1) .55s!important}
 @media(max-width:700px){#sunnySound{right:max(6px,calc(env(safe-area-inset-right) + 3px))!important}}
 @media(prefers-reduced-motion:reduce){#prologue,#prologue.quick-close{transition:opacity .25s linear,visibility 0s linear .25s!important}body.prologue-active #prologue{transition:opacity .25s linear,visibility 0s!important}#scene-curtain,#scene-curtain.cover,#cinemaFooter,#cinemaFooter .dedication,#footerCaption,body.story-done #cinemaFooter .dedication,body.story-done #footerCaption{transition:opacity .25s linear!important}}
+
+/* Keep the longer paragraphs in the letter readable in a single view. */
+#credits-track .credit-long .credit-verse {
+ font-size: clamp(16px, min(4.5vw, 4.6dvh), 31px);
+ line-height: 1.48;
+ text-wrap: pretty;
+}
+#storyVerse > :is(p, h2) {
+ margin: 0;
+ font: inherit;
+ white-space: normal;
+}
+#storyVerse > h2 { font-weight: 600; }
 
 /* Original V66 cascade: id="v38-limb-rig" */
 

@@ -2,9 +2,14 @@
 
 #angelChat{display:none!important}
 :root{--sunny-chat-bottom:max(58px,calc(env(safe-area-inset-bottom,0px) + 48px))}
-#angel-chat-backdrop{position:fixed;inset:auto 0 var(--sunny-keyboard,0px);z-index:42;height:calc(var(--sunny-chat-height,43px) + var(--sunny-chat-bottom) + 36px);background:linear-gradient(to top,#160c24b8,#160c2460 58%,#160c2400);pointer-events:none;visibility:hidden;opacity:0;transition:opacity .8s,visibility .8s}
+#angel-chat-backdrop{display:none}
+@media (pointer:coarse) and (max-width:700px) and (orientation:portrait),
+       (pointer:coarse) and (max-width:1000px) and (max-height:530px) and (orientation:landscape){
+ #angel-chat-backdrop{display:block;position:fixed;inset:auto 0 var(--sunny-keyboard,0px);z-index:42;height:calc(var(--sunny-chat-height,43px) + var(--sunny-chat-bottom) + 36px);background:linear-gradient(to top,#160c24b8,#160c2460 58%,#160c2400);pointer-events:none;visibility:hidden;opacity:0;transition:opacity .8s,visibility .8s}
+ body.story-done:not(.prologue-active) #angel-chat-backdrop{visibility:visible;opacity:1}
+}
 #angel-chat-panel{--cp-avatar-size:20px;--cp-text-size:13px;--sunny-chat-gutter:max(18px,env(safe-area-inset-right,0px));position:fixed;right:var(--sunny-chat-gutter);bottom:calc(var(--sunny-chat-bottom) + var(--sunny-keyboard,0px));width:min(320px,29vw);z-index:44;display:flex;flex-direction:column;gap:5px;background:none!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .8s,visibility .8s;}
-body.story-done:not(.prologue-active) #angel-chat-backdrop,body.story-done:not(.prologue-active) #angel-chat-panel{visibility:visible;opacity:1;}
+body.story-done:not(.prologue-active) #angel-chat-panel{visibility:visible;opacity:1;}
 #angel-chat-panel *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;}
 #angel-chat-panel .cp-log{max-height:min(34dvh,275px);min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:10px;padding:20px 4px 4px 6px;pointer-events:auto;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 38%);mask-image:linear-gradient(to bottom,transparent 0%,#000 38%);}
 #angel-chat-panel .cp-log{--cp-scroll-reach:max(0px,calc(var(--sunny-chat-gutter) - max(6px,env(safe-area-inset-right,0px))));margin-right:calc(0px - var(--cp-scroll-reach));padding-right:calc(var(--cp-log-right-padding,4px) + var(--cp-scroll-reach))!important;scrollbar-color:#ffe0bb3b transparent!important}
@@ -20,6 +25,7 @@ body.story-done:not(.prologue-active) #angel-chat-backdrop,body.story-done:not(.
 #angel-chat-panel .cp-log:focus-within,#angel-chat-panel .cp-log:hover{mask-image:none;-webkit-mask-image:none;}
 #angel-chat-panel .cp-message{margin:0;display:grid;grid-template-columns:var(--cp-avatar-size) minmax(0,1fr);gap:6px;max-width:100%;color:#fff1e3;font-size:var(--cp-text-size);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;text-shadow:0 1px 5px #160a23,0 0 12px #170c25,0 2px 2px #1a0a24;background:none!important;border:0!important;box-shadow:none!important;padding:0;align-self:flex-start;}
 #angel-chat-panel .cp-avatar{display:grid;place-items:center;width:var(--cp-avatar-size);height:var(--cp-avatar-size);border-radius:50%;background-color:#493252;box-shadow:inset 0 0 0 1px #ffd6aa50;color:#fff0d8;font-size:var(--cp-text-size);font-weight:600;line-height:1;user-select:none}
+#angel-chat-panel .cp-avatar-initial{line-height:1;text-align:center;text-box:trim-both cap alphabetic}
 #angel-chat-panel .cp-avatar-angel{background-image:url("../images/angel-texture.webp");background-position:72% 3%;background-size:277% auto;background-repeat:no-repeat}
 #angel-chat-panel .cp-avatar svg{width:14px;height:14px}
 #angel-chat-panel .cp-message-content{min-width:0}
@@ -31,6 +37,7 @@ body.story-done:not(.prologue-active) #angel-chat-backdrop,body.story-done:not(.
 #angel-chat-panel .cp-message.mine .cp-message-content{grid-area:1 / 1}
 #angel-chat-panel .cp-message.notice{font-size:11px;color:#f4d9d3;opacity:.8;}
 #angel-chat-panel .cp-name{display:block;font-size:inherit;font-weight:600;color:#ffe3bd;margin-bottom:1px;}
+#angel-chat-panel .cp-description{display:block;margin:0 0 2px;color:#ddc0d5;font-size:11px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #angel-chat-panel .cp-form{pointer-events:auto;display:flex;gap:8px;align-items:flex-end;background:none!important;border:0!important;box-shadow:none!important;padding:0;position:relative;}
 #angel-chat-panel .cp-form::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#ffe2c54d 35%,#ffe2c58c 80%,transparent);}
 #angel-chat-panel .cp-input{display:block;width:100%;min-width:0;flex:1;resize:none;height:40px;max-height:100px;overflow:auto;padding:10px 2px 9px;background:transparent!important;color:#fff2e3;border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;font-size:var(--cp-text-size);line-height:20px;text-shadow:0 1px 4px #170b27,0 0 8px #170b27;caret-color:#ffdfaf;}

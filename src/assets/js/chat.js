@@ -12,7 +12,9 @@
  const typing = panel.querySelector('.cp-typing');
  const profileDialog = document.getElementById('angelChatProfile');
  const profileForm = profileDialog.querySelector('form');
- const nameInput = profileDialog.querySelector('input');
+ const nameInput = document.getElementById('angelChatName');
+ const descriptionInput = document.getElementById('angelChatDescription');
+ const angelDescription = 'Người bạn đồng hành của Sunny';
  const profileError = profileDialog.querySelector('.cp-profile-error');
  const profileKey = 'sunny.chat.profile.v1';
  const autoTagKey = 'sunny.chat.auto-tag.v1';
@@ -125,7 +127,7 @@
   return text.replace(assistantTokens, (markup, label, _link, bold) => markup === giftAction ? '' : label || bold).trim();
  }
 
- function messageNode({ role, name, text, guest, mine }) {
+ function messageNode({ role, name, description, text, guest, mine }) {
   const message = document.createElement('p');
   message.className = 'cp-message ' + (role === 'assistant' ? 'assistant' : 'user');
   if (role === 'user' && mine) message.classList.add('mine');
@@ -138,7 +140,10 @@
    avatar.classList.add('cp-avatar-angel');
   } else {
    const lastWord = name.trim().split(/\s+/u).at(-1);
-   avatar.textContent = Array.from(lastWord || '?')[0].toLocaleUpperCase('vi');
+   const initial = document.createElement('span');
+   initial.className = 'cp-avatar-initial';
+   initial.textContent = Array.from(lastWord || '?')[0].toLocaleUpperCase('vi');
+   avatar.append(initial);
   }
   const content = document.createElement('span');
   content.className = 'cp-message-content';
@@ -146,6 +151,13 @@
   author.className = 'cp-name';
   author.textContent = name;
   content.append(author);
+  const caption = role === 'assistant' ? angelDescription : description;
+  if (typeof caption === 'string' && caption.trim()) {
+   const subtitle = document.createElement('span');
+   subtitle.className = 'cp-description';
+   subtitle.textContent = caption;
+   content.append(subtitle);
+  }
   if (role === 'assistant') renderAssistantText(content, text);
   else content.append(document.createTextNode(text));
   message.append(avatar, content);
@@ -277,12 +289,19 @@
   resumeDraft = sendDraft;
   profileError.textContent = '';
   nameInput.value = profile?.name || '';
+  descriptionInput.value = profile?.description || '';
   profileDialog.showModal();
   nameInput.focus();
  }
 
  function saveProfile(name) {
-  profile = { name };
+  const description = descriptionInput.value.normalize('NFC').trim().replace(/\s+/gu, ' ');
+  if (description.length > descriptionInput.maxLength || /\p{C}/u.test(description)) {
+   profileError.textContent = 'Giới thiệu ngắn chứa ký tự không hợp lệ hoặc dài quá 80 ký tự.';
+   descriptionInput.focus();
+   return;
+  }
+  profile = { name, description };
   try { localStorage.setItem(profileKey, JSON.stringify(profile)); } catch {}
   const shouldSend = resumeDraft;
   resumeDraft = false;
@@ -319,10 +338,10 @@
    if (!profileDialog.open) editProfile(true);
    return;
   }
-  const { name } = profile;
-  if (!retry || retry.text !== text || retry.name !== name) {
+  const { name, description = '' } = profile;
+  if (!retry || retry.text !== text || retry.name !== name || retry.description !== description) {
    const key = randomId();
-   retry = { text, name, key };
+   retry = { text, name, description, key };
   }
   busy = true;
   resize();
@@ -332,7 +351,7 @@
    const { message, reply, replyStatus } = await request({
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Idempotency-Key': retry.key },
-    body: JSON.stringify({ name, text, browserId }),
+    body: JSON.stringify({ name, text, browserId, ...(description && { description }) }),
    });
    mergeMessages([message, reply], true);
    if (replyStatus === 'pending') scheduleRefresh();

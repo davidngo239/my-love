@@ -3,6 +3,17 @@
 const ASSET={art:'./assets/images/scene-art.jpg',origin:'./assets/images/scene-origin.jpg',depth:'./assets/images/scene-depth.png'};
 const $=id=>document.getElementById(id.replace(/^#/,'')), scene=$('scene'), gpu=$('gpu'), soft=$('soft'), overlay=$('overlay'), ctx=soft.getContext('2d'), fx=overlay.getContext('2d');
 const AR=1672/941, DURATION=10.8, dist=3.6, center=[.535,.476], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const introSeenKey = 'sunny.intro.seen.v1';
+let introSeen = false;
+try { introSeen = localStorage.getItem(introSeenKey) === '1'; } catch {}
+document.body.classList.toggle('prologue-active', !introSeen && !reduced);
+
+function rememberIntroSeen() {
+ if (introSeen) return;
+ introSeen = true;
+ try { localStorage.setItem(introSeenKey, '1'); } catch {}
+}
+
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), mix=(a,b,t)=>a+(b-a)*t, sm=(a,b,x)=>{let t=clamp((x-a)/(b-a));return t*t*(3-2*t)}, ease=x=>1-Math.pow(1-clamp(x),3);
 let art,origin,depth,W=0,H=0,dpr=1,layout={x:0,y:0,w:1,h:1,fit:1},start=0,elapsed=0,now=0,kickAt=-99,kickCount=0,toastUntil=0,hoverAt=-99,hover=false,press=false,dragged=false,down=null,cam=[0,0],goal=[0,0],drag=[0,0],ripples=[],lastFrame=0,gfx=null,finished=false,paused=false;
 function load(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
@@ -26,9 +37,32 @@ window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','_
 let skipPending=false,skipTimer=0,handoffToken=0;
 function afterScenePaint(fn){const token=++handoffToken;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(token===handoffToken)fn()}));}
 function releaseIntro(){afterScenePaint(()=>{document.body.classList.remove('prologue-active');skipPending=false;});}
-function replay(){++handoffToken;clearTimeout(skipTimer);skipPending=false;$('scene-curtain').classList.remove('cover');storySkipped=false;storyCurrent=-1;beginPrologue();start=prologueStart+PRELUDE;elapsed=0;kickAt=-99;kickCount=0;ripples=[];goal=[0,0];drag=[0,0];cam=[0,0];finished=false;$('#replay').hidden=true;$('#skip').hidden=false;$('#toast').classList.remove('show');}
-function jumpToMain(){storySkipped=true;prologueOn=false;start=performance.now()/1000-Math.max(53,DURATION*3)-.1;elapsed=Math.max(53,DURATION*3)/3+.03;$('#intro-flash').classList.remove('burst');}
-function skip(){if(skipPending)return;playMusic();if(!art){storySkipped=true;return;}skipPending=true;const introVisible=document.body.classList.contains('prologue-active');if(introVisible){jumpToMain();releaseIntro();return;}const curtain=$('scene-curtain');curtain.classList.add('cover');skipTimer=setTimeout(()=>{jumpToMain();afterScenePaint(()=>{curtain.classList.remove('cover');skipPending=false;});},reduced?270:740);}
+function replay(){++handoffToken;clearTimeout(skipTimer);skipPending=false;$('scene-curtain').classList.remove('cover');storySkipped=false;storyCurrent=null;beginPrologue();playMusic(true);start=prologueStart+PRELUDE;elapsed=0;kickAt=-99;kickCount=0;ripples=[];goal=[0,0];drag=[0,0];cam=[0,0];finished=false;$('#replay').hidden=true;$('#skip').hidden=false;$('#toast').classList.remove('show');}
+function jumpToMain(){storySkipped=true;prologueOn=false;start=performance.now()/1000-STORY_DURATION-.1;elapsed=STORY_DURATION/3+.03;$('#intro-flash').classList.remove('burst');}
+function skip() {
+ if (skipPending) return;
+ rememberIntroSeen();
+ playMusic();
+ if (!art) {
+  storySkipped = true;
+  return;
+ }
+ skipPending = true;
+ if (document.body.classList.contains('prologue-active')) {
+  jumpToMain();
+  releaseIntro();
+  return;
+ }
+ const curtain = $('scene-curtain');
+ curtain.classList.add('cover');
+ skipTimer = setTimeout(() => {
+  jumpToMain();
+  afterScenePaint(() => {
+   curtain.classList.remove('cover');
+   skipPending = false;
+  });
+ }, reduced ? 270 : 740);
+}
 $('#replay').addEventListener('click',replay);$('#skip').addEventListener('click',skip);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#infoDialog').open&&elapsed<DURATION)skip();if((e.key===' '||e.key==='Enter')&&!e.defaultPrevented&&!e.target.closest('button,input,textarea,select,[contenteditable],dialog,#angel-chat-panel')){e.preventDefault();if(elapsed<DURATION)skip();else babyKick()}});
 
 const monthCopy=['Một khởi đầu bé nhỏ, nơi sự sống đang hình thành.','Những cấu trúc đầu tiên đang phát triển.','Bé bắt đầu có những cử động nhỏ.','Cơ thể bé dần hoàn thiện và phát triển.','Mẹ có thể bắt đầu cảm nhận những chuyển động của con.','Bé tiếp tục phát triển và có thể phản ứng với âm thanh.','Bé lớn lên, những chuyển động có thể rõ hơn.','Bé tiếp tục tăng trưởng và chuẩn bị cho những tuần cuối.','Mẹ và bé đang bước vào chặng cuối của hành trình.'];
@@ -38,14 +72,29 @@ function renderInfo(){let weeks=null,days=null;current=null;let due=null;if(/^\d
 $('#editInfo').addEventListener('click',()=>{$('babyName').value=info.name;$('dueDate').value=info.due;$('#infoDialog').showModal()});$('#closeInfo').addEventListener('click',()=>$('#infoDialog').close());$('#infoForm').addEventListener('submit',e=>{e.preventDefault();info={name:$('babyName').value.trim().slice(0,40),due:$('dueDate').value};selected=null;try{localStorage.setItem('miracle-life-info-v4',JSON.stringify(info))}catch(_){}renderInfo();$('#infoDialog').close()});renderInfo();
 // Original, gentle synthesized ambient tones, disabled until the visitor opts in.
 let audioContext=null,audioGain=null,audioOn=false;function soundKick(){if(!audioOn||!audioContext)return;const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.setValueAtTime(523.25,audioContext.currentTime);o.frequency.exponentialRampToValueAtTime(261.63,audioContext.currentTime+.65);g.gain.setValueAtTime(.0001,audioContext.currentTime);g.gain.exponentialRampToValueAtTime(.035,audioContext.currentTime+.04);g.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.85);o.connect(g).connect(audioContext.destination);o.start();o.stop(audioContext.currentTime+.9)}
-const music=$('sunnyMusic');music.volume=.64;
-let musicMuted=false;
-const soundButton=$('sunnySound');
-function syncMusicButtons(){const audible=!musicMuted&&!music.muted&&!music.paused;audioOn=audible;soundButton.setAttribute('aria-pressed',String(audible));soundButton.setAttribute('aria-label',audible?'Tắt âm thanh':'Bật âm thanh');soundButton.title=audible?'Tắt âm thanh':'Bật âm thanh';soundButton.classList.toggle('muted',!audible);}
-soundButton.addEventListener('click',()=>{if(!musicMuted&&!music.muted&&!music.paused){musicMuted=true;music.muted=true;}else{musicMuted=false;music.muted=false;playMusic();}syncMusicButtons();});
-async function playMusic(restart=false){try{if(restart)music.currentTime=0;if(!musicMuted){music.muted=false;await music.play();}}catch(e){}syncMusicButtons();}
-for(const event of ['play','pause','volumechange','ended'])music.addEventListener(event,syncMusicButtons);syncMusicButtons();
-function unlockMusic(e){if(e.isTrusted&&!musicMuted&&music.paused&&!e.target.closest?.('#sunnySound'))playMusic();}
+const music = $('sunnyMusic');
+music.volume = .64;
+const soundButton = $('sunnySound');
+function syncMusicButton() {
+ audioOn = !music.paused && !music.muted;
+ soundButton.hidden = !music.paused;
+}
+soundButton.addEventListener('click', () => playMusic());
+async function playMusic(restart = false) {
+ try {
+  if (restart) music.currentTime = 0;
+  music.muted = false;
+  await music.play();
+ } catch {
+  // The browser may require a user gesture before playing audio.
+ }
+ syncMusicButton();
+}
+for (const event of ['play', 'pause', 'volumechange', 'ended']) music.addEventListener(event, syncMusicButton);
+syncMusicButton();
+function unlockMusic(event) {
+ if (event.isTrusted && music.paused && !event.target.closest?.('#sunnySound')) playMusic();
+}
 for(const event of ['pointerup','click','touchend','keydown'])document.addEventListener(event,unlockMusic,{capture:true,passive:true});
 
 // WebGL: a depth-relief mesh, an independently modelled 3D water shell, and spatial points.
@@ -96,10 +145,64 @@ for(let i=0;i<19;i++){let side=i%2===0,seed=(Math.sin(i*77.21)*43758.54)%1;seed=
 for(let i=0;i<22;i++){let q=(t*.12+i/22)%1;let u=.48-.33*q+.028*Math.sin(q*6+i*.4),v=.105+.105*Math.sin(q*4.6)+.022*Math.sin(t*.85+i*.4);let [x,y]=imageXY(u,v);fx.fillStyle=`rgba(255,208,235,${a*.32*Math.sin(q*Math.PI)})`;fx.beginPath();fx.arc(x,y,.7+(i%3)*.32,0,Math.PI*2);fx.fill()}
 fx.globalCompositeOperation='source-over';}
 
-let threeDraw=null, storyCurrent=-1;
-const storyBeats=[[0, "01 · Món quà đầu tiên", "Ngay từ khi con chưa nhìn thấy thế giới,\nđã có một người dành cả trái tim để chào đón con."], [7.2, "02 · Tình yêu của ba", "Ba không phải họa sĩ, cũng chẳng phải nhạc sĩ.\nBa chỉ là một Vibe Coder."], [14.5, "03 · Những dòng code yêu thương", "Ba chọn cách kể câu chuyện này bằng những dòng code.\nTừng chi tiết là lời chào mừng dành riêng cho con."], [22, "04 · Con là điều kỳ diệu", "Con là tình yêu của ba mẹ,\nmột món quà tuyệt đẹp mà cuộc sống dành tặng."], [29, "05 · Sunny", "Sunny - mặt trời bé nhỏ của ba mẹ.\nMong con luôn rạng rỡ, ấm áp và mang theo niềm vui."], [37, "06 · Hành trình của con", "Hãy tự do khám phá thế giới, theo đuổi ước mơ\nvà viết nên câu chuyện cuộc đời theo cách riêng của mình."], [45, "07 · Hey World, Get Ready!", "Thế giới ơi, hãy sẵn sàng nhé!\nCông chúa Sunny sắp bắt đầu hành trình rồi!"]];
+let threeDraw = null;
+let storyCurrent = null;
+const letter = $('letterDialog');
+const letterBlocks = [...letter.querySelectorAll(':scope > h2, :scope > p:not(.sunny-about-link)')];
+const sceneStart = letterBlocks.indexOf(letter.querySelector('[data-story-scene]'));
+const prologueCards = letterTimeline(letterBlocks.slice(0, sceneStart));
+const sceneCards = letterTimeline(letterBlocks.slice(sceneStart));
+const PRELUDE = prologueCards.at(-1).end;
+const STORY_DURATION = Math.max(DURATION * 3, sceneCards.at(-1).end);
+const creditsTrack = $('credits-track');
+$('prologue').querySelector('.intro-mast').textContent = letter.querySelector('.little').textContent;
+
+function letterTimeline(blocks) {
+ let end = 0;
+ return blocks.map(block => {
+  const wordCount = block.textContent.trim().split(/\s+/u).length;
+  const start = end;
+  end += Math.max(5, wordCount / 3.7 + 1.6);
+  return { block, start, end, long: wordCount >= 40 };
+ });
+}
+
+function letterCardAt(cards, time) {
+ return cards.find(card => time < card.end) ?? cards.at(-1);
+}
+
+function copyLetterBlock(card) {
+ const block = card.block.cloneNode(true);
+ block.removeAttribute('id');
+ block.removeAttribute('data-story-scene');
+ return block;
+}
+
 function fadeEase(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
-function updateStory(){let t=now-start,el=$('storyWords'),done=t>=53||storySkipped;document.body.classList.toggle('story-done',done&&!prologueOn);document.body.classList.toggle('sun-awake',!prologueOn&&(storySkipped||t>=29));if(prologueOn||t<0||done){el.classList.remove('visible');el.style.opacity='0';return;}let n=0;for(let i=1;i<storyBeats.length;i++)if(t>=storyBeats[i][0])n=i;if(n!==storyCurrent){storyCurrent=n;$('storyChapter').textContent=storyBeats[n][1];$('storyVerse').textContent=storyBeats[n][2];}let end=n+1<storyBeats.length?storyBeats[n+1][0]:53;let alpha=Math.min(fadeEase((t-storyBeats[n][0])/1.4),fadeEase((end-t)/1.4));el.style.opacity=String(alpha);el.classList.add('visible')}
+function letterCardOpacity(card, time) {
+ return Math.min(fadeEase((time - card.start) / 1.4), fadeEase((card.end - time) / 1.4));
+}
+
+function updateStory() {
+ const time = now - start;
+ const words = $('storyWords');
+ const done = !prologueOn && (storySkipped || time >= STORY_DURATION);
+ if (done && !storySkipped) rememberIntroSeen();
+ document.body.classList.toggle('story-done', done);
+ document.body.classList.toggle('sun-awake', !prologueOn && (storySkipped || time >= 29));
+ if (prologueOn || time < 0 || done) {
+  words.classList.remove('visible');
+  words.style.opacity = '0';
+  return;
+ }
+ const card = letterCardAt(sceneCards, time);
+ if (card !== storyCurrent) {
+  storyCurrent = card;
+  $('storyVerse').replaceChildren(copyLetterBlock(card));
+ }
+ words.style.opacity = String(letterCardOpacity(card, time));
+ words.classList.add('visible');
+}
 
 let storySkipped=false;
 const originalSkip=skip, originalReplay=replay;
@@ -118,11 +221,36 @@ function sh(type,code){let o=gl.createShader(type);gl.shaderSource(o,code);gl.co
 function createIntroCanvas(cv){let c=cv.getContext('2d');$('#prologue').dataset.renderer='canvas';return(t,w,h,d)=>{c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);c.globalCompositeOperation='lighter';for(let i=0;i<140;i++){let r=((Math.sin(i*127.1+9)*43758.5453)%1+1)%1,s=((Math.sin(i*31.7)*12345.678)%1+1)%1,z=.4+r*.6,x=w*(s+.06*Math.sin(t*.26+i)),y=h*((1+r-t*.025*z)%1),a=(.13+.46*(.5+.5*Math.sin(t*1.3+i)))*z;c.fillStyle=i%3===0?`rgba(255,199,110,${a})`:`rgba(221,160,255,${a})`;c.beginPath();c.arc(x,y,.7+z*1.4,0,Math.PI*2);c.fill();}c.globalCompositeOperation='source-over';};}
 function drawIntroSpace(t){if(reduced)return;if(!introRenderer)introRenderer=createIntroRenderer();let cv=$('#intro-space'),w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,1.5);let pw=Math.round(w*d),ph=Math.round(h*d);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;}introRenderer(t,w,h,d);}
 
-const CARD_TIME=8,PRELUDE=56;let prologueStart=0,prologueOn=false;
-function showCard(n,alpha){const blocks=document.querySelectorAll('#credits-track .credit-block');blocks.forEach((card,i)=>{card.style.opacity=i===n?String(alpha):'0';card.style.visibility=i===n&&alpha>0?'visible':'hidden';card.setAttribute('aria-hidden',String(i!==n||alpha===0))});}
-function beginPrologue(){prologueStart=performance.now()/1000;prologueOn=true;document.body.classList.add('prologue-active');$('#prologue').classList.remove('quick-close');$('#intro-flash').classList.remove('burst');$('#intro-progress').firstElementChild.style.width='0%';$('#journalButton').hidden=true;introStage=-1;showCard(0,0);playMusic(true);}
+let prologueStart = 0, prologueOn = false, prologueCurrent = null;
+function showPrologueCard(time) {
+ const card = letterCardAt(prologueCards, time);
+ if (card !== prologueCurrent) {
+  prologueCurrent = card;
+  const view = document.createElement('section');
+  view.className = 'credit-block';
+  view.classList.toggle('credit-long', card.long);
+  const block = copyLetterBlock(card);
+  block.classList.add(block.tagName === 'H2' ? 'credit-title' : 'credit-verse');
+  view.append(block);
+  creditsTrack.replaceChildren(view);
+ }
+ const view = creditsTrack.firstElementChild;
+ const opacity = letterCardOpacity(card, time);
+ view.style.opacity = String(opacity);
+ view.style.visibility = opacity > 0 ? 'visible' : 'hidden';
+ view.setAttribute('aria-hidden', String(opacity === 0));
+}
+
+function beginPrologue(){prologueStart=performance.now()/1000;prologueOn=true;document.body.classList.add('prologue-active');$('#prologue').classList.remove('quick-close');$('#intro-flash').classList.remove('burst');$('#intro-progress').firstElementChild.style.width='0%';$('#journalButton').hidden=true;introStage=-1;showPrologueCard(0);}
 function endPrologue(){if(!prologueOn)return;prologueOn=false;start=prologueStart+PRELUDE;$('#intro-flash').classList.remove('burst');releaseIntro();}
-function tickPrologue(){if(!prologueOn)return;let t=Math.max(0,now-prologueStart);let n=Math.min(6,Math.floor(t/CARD_TIME)),local=t-n*CARD_TIME;let alpha=Math.min(fadeEase(local/1.5),fadeEase((CARD_TIME-local)/1.5));showCard(n,alpha);$('#intro-progress').firstElementChild.style.width=(Math.min(1,t/PRELUDE)*100)+'%';drawIntroSpace(t);if(t>=PRELUDE)endPrologue();}
+function tickPrologue() {
+ if (!prologueOn) return;
+ const time = Math.max(0, now - prologueStart);
+ showPrologueCard(time);
+ $('#intro-progress').firstElementChild.style.width = Math.min(1, time / PRELUDE) * 100 + '%';
+ drawIntroSpace(time);
+ if (time >= PRELUDE) endPrologue();
+}
 $('#openNow').addEventListener('click',skip);
 
 $('#letterButton').addEventListener('click',()=>{$('#letterDialog').showModal();$('#letterDialog').scrollTop=0});$('#closeLetter').addEventListener('click',()=>$('#letterDialog').close());
@@ -130,8 +258,45 @@ $('#journalButton').addEventListener('click',()=>$('#journalDialog').showModal()
 $('#fullscreenButton').addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen()}else{await document.documentElement.requestFullscreen()}}catch(e){$('#fullscreenButton').title='Trình duyệt không hỗ trợ toàn màn hình'}});document.addEventListener('fullscreenchange',()=>{resize();$('#fullscreenButton').setAttribute('aria-label',document.fullscreenElement?'Thoát toàn màn hình':'Toàn màn hình')});
 
 let introStage=-1;const chapters=[['Hạt mầm ánh sáng','Mọi điều kỳ diệu bắt đầu từ một điểm sáng.'],['Vòng tay của mẹ','Từ ánh sáng, mẹ ôm lấy con.'],['Hoa sen thức giấc','Bảy sắc màu nở ra trên mặt nước.'],['Công chúa nhỏ','Con gái là điều kỳ diệu của ba mẹ.']];
-function updateUI(){tickPrologue();updateStory();const stageNow=elapsed<2.4?0:elapsed<5.4?1:elapsed<8.3?2:3;scene.classList.toggle('ready',elapsed>=DURATION);scene.classList.toggle('opening',elapsed<DURATION);if(stageNow!==introStage){introStage=stageNow;$('#introIndex').textContent='0'+(stageNow+1)+' / 04';$('#introTitle').textContent=chapters[stageNow][0];$('#introLine').textContent=chapters[stageNow][1];$('#chapterLine').textContent=chapters[stageNow][0];$('#chapterDetail').textContent=chapters[stageNow][1]}$('#introProgress').firstElementChild.style.width=Math.min(100,elapsed/DURATION*100)+'%';if(elapsed>=DURATION&&!finished){finished=true;$('#journalButton').hidden=false;$('#chapterLine').textContent='Chào mừng Sunny đến với thế giới!';$('#chapterDetail').textContent='Chạm nhẹ vào bong bóng để gửi yêu thương đến con';$('#skip').hidden=storySkipped||now-start>=53;$('#replay').hidden=!$('#skip').hidden;$('#chapter').textContent='04 / Phép màu';$('#hint').textContent='Chạm nhẹ vào bụng mẹ • Kéo để đổi góc nhìn';$('#status').style.display='none'}else if(!finished){const stage=elapsed<2.4?0:elapsed<5.4?1:elapsed<8.3?2:3;let titles=['01 / Khởi nguồn','02 / Vòng tay mẹ','03 / Hoa sen nở','04 / Phép màu'];let hints=['Một hạt sáng, một phép màu...','Từ ánh sáng, mẹ ôm lấy con.','Bảy sắc màu của sự sống.','Con gái là điều kỳ diệu của ba mẹ.'];$('#chapter').textContent=titles[stage];$('#hint').textContent=hints[stage]}if(storySkipped||(!prologueOn&&now-start>=53)){$('#skip').hidden=true;$('#replay').hidden=false;}if(now>toastUntil)$('#toast').classList.remove('show');}
+function updateUI(){tickPrologue();updateStory();const stageNow=elapsed<2.4?0:elapsed<5.4?1:elapsed<8.3?2:3;scene.classList.toggle('ready',elapsed>=DURATION);scene.classList.toggle('opening',elapsed<DURATION);if(stageNow!==introStage){introStage=stageNow;$('#introIndex').textContent='0'+(stageNow+1)+' / 04';$('#introTitle').textContent=chapters[stageNow][0];$('#introLine').textContent=chapters[stageNow][1];$('#chapterLine').textContent=chapters[stageNow][0];$('#chapterDetail').textContent=chapters[stageNow][1]}$('#introProgress').firstElementChild.style.width=Math.min(100,elapsed/DURATION*100)+'%';if(elapsed>=DURATION&&!finished){finished=true;$('#journalButton').hidden=false;$('#chapterLine').textContent='Chào mừng Sunny đến với thế giới!';$('#chapterDetail').textContent='Chạm nhẹ vào bong bóng để gửi yêu thương đến con';$('#skip').hidden=storySkipped||now-start>=STORY_DURATION;$('#replay').hidden=!$('#skip').hidden;$('#chapter').textContent='04 / Phép màu';$('#hint').textContent='Chạm nhẹ vào bụng mẹ • Kéo để đổi góc nhìn';$('#status').style.display='none'}else if(!finished){const stage=elapsed<2.4?0:elapsed<5.4?1:elapsed<8.3?2:3;let titles=['01 / Khởi nguồn','02 / Vòng tay mẹ','03 / Hoa sen nở','04 / Phép màu'];let hints=['Một hạt sáng, một phép màu...','Từ ánh sáng, mẹ ôm lấy con.','Bảy sắc màu của sự sống.','Con gái là điều kỳ diệu của ba mẹ.'];$('#chapter').textContent=titles[stage];$('#hint').textContent=hints[stage]}if(storySkipped||(!prologueOn&&now-start>=STORY_DURATION)){$('#skip').hidden=true;$('#replay').hidden=false;}if(now>toastUntil)$('#toast').classList.remove('show');}
 function frame(ms){now=ms/1000;elapsed=Math.max(0,Math.max(0,(now-start)/3));let dt=Math.min(.06,Math.max(.001,now-lastFrame));lastFrame=now;let f=1-Math.exp(-dt*5.5);cam[0]=mix(cam[0],clamp(goal[0],-.55,.55),f);cam[1]=mix(cam[1],clamp(goal[1],-.45,.45),f);ripples=ripples.filter(r=>now-r.t<3.7);place();if(gfx){try{gfx.draw()}catch(e){console.warn('WebGL renderer stopped:',e);fallback()}}if(!gfx)drawFallback();drawOverlay();ambientLife();updateUI();if(threeDraw)threeDraw(now);requestAnimationFrame(frame)}
 function fallback(){gfx=null;gpu.style.display='none';soft.style.display='block';$('#mode').textContent='Chế độ tương thích';scene.dataset.renderer='canvas';}
 gpu.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback()});
-(async()=>{try{[art,origin,depth]=await Promise.all([load(ASSET.art),load(ASSET.origin),load(ASSET.depth)]);$('#backdrop').style.backgroundImage=`url(${ASSET.art})`;resize();try{if(new URLSearchParams(location.search).has('compat'))throw Error('compatibility mode requested');gfx=setupGL();gpu.style.display='block';soft.style.display='none';$('#mode').textContent='WebGL 3D';scene.dataset.renderer='webgl'}catch(e){console.warn(e.message);fallback()}$('#status').style.display='none';if(storySkipped){skip()}else{beginPrologue();start=prologueStart+PRELUDE;}now=performance.now()/1000;lastFrame=now;if(reduced)skip();window.__lotus={kick:()=>babyKick(),skip,replay,get state(){return {renderer:scene.dataset.renderer,elapsed,kickCount,zoom:1,viewport:{width:W,height:H},artwork:{width:layout.w,height:layout.h,x:layout.x,y:layout.y},cam:cam.slice(),ripples:ripples.length}}};requestAnimationFrame(frame)}catch(e){$('#status').style.display='none';$('#fallbackMessage').style.display='block';console.error(e)}})();
+(async () => {
+ try {
+  [art, origin, depth] = await Promise.all([load(ASSET.art), load(ASSET.origin), load(ASSET.depth)]);
+  $('#backdrop').style.backgroundImage = `url(${ASSET.art})`;
+  resize();
+  try {
+   if (new URLSearchParams(location.search).has('compat')) throw Error('compatibility mode requested');
+   gfx = setupGL();
+   gpu.style.display = 'block';
+   soft.style.display = 'none';
+   $('#mode').textContent = 'WebGL 3D';
+   scene.dataset.renderer = 'webgl';
+  } catch (error) {
+   console.warn(error.message);
+   fallback();
+  }
+  $('#status').style.display = 'none';
+  if (introSeen || reduced) {
+   jumpToMain();
+   releaseIntro();
+  } else {
+   beginPrologue();
+   start = prologueStart + PRELUDE;
+  }
+  now = performance.now() / 1000;
+  lastFrame = now;
+  window.__lotus = { kick: () => babyKick(), skip, replay, get state() {
+   return { renderer: scene.dataset.renderer, elapsed, kickCount, zoom: 1,
+    viewport: { width: W, height: H }, artwork: { width: layout.w, height: layout.h, x: layout.x, y: layout.y },
+    cam: cam.slice(), ripples: ripples.length };
+  } };
+  requestAnimationFrame(frame);
+ } catch (error) {
+  $('#status').style.display = 'none';
+  $('#fallbackMessage').style.display = 'block';
+  console.error(error);
+ }
+})();
