@@ -1,0 +1,15 @@
+services:
+  my-love:
+    container_name: my-love
+    build:
+      context: .
+      args:
+        SUNNY_SITE_URL: ${SUNNY_SITE_URL}
+    ports:
+      - "127.0.0.1:8081:80"
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
