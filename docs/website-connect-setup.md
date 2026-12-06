@@ -104,8 +104,7 @@ Tải lại **Website Connect → Sunny → Public**, rồi điền các trườ
 - **Role** — `Người bạn đồng hành của Sunny`
 - **Description** *(nếu có)* — `Chào đón khách ghé thăm, kể câu chuyện của Sunny và giúp khách gửi lời chúc, thiệp hoặc quà kỷ niệm cho bé.`
 - **Answer guidance** — Dán toàn bộ [hướng dẫn Thiên thần](website-chat-instructions.md), rồi thêm đoạn mô tả avatar bên dưới. Hướng dẫn có câu chuyện gia đình, link công khai và ký hiệu `[[gui-qua]]` để Sunny hiển thị nút **Gửi quà**.
-- **Widget settings** — Điền `[]` cho cấu hình Sunny. Ô này yêu cầu một mảng JSON. Nếu khi lưu hiện lỗi `Enter widget settings as a JSON array.`, thay nội dung văn bản trong ô bằng `[]` và chuyển phần hướng dẫn hoặc mô tả avatar sang **Answer guidance**.
-- **Chat box IDs** — Để trống. Trường này dành cho ID ô chat khớp với SDK hoặc script. Ô chat riêng của Sunny gọi qua API My Love.
+- **Chat widgets** — Để danh sách trống cho Sunny. **Add widget** dành cho ô chat có ID cố định trong SDK hoặc script. Mỗi widget có trường ID, hướng dẫn và các cue dạng pill. Nếu bản cũ vẫn hiện lỗi `Enter widget settings as a JSON array.`, điền `[]` vào **Widget instructions and avatar cues** và chuyển phần mô tả avatar sang **Answer guidance**.
 - **Allow public web search in website chat** — Chọn **Off** cho Sunny. Chế độ **On** cho phép agent tra cứu web công khai khi trả lời. Chế độ **Off** giữ chat hoạt động với hướng dẫn đã lưu và ngữ cảnh cuộc trò chuyện.
 
 Nội dung mô tả avatar để thêm vào cuối **Answer guidance**
@@ -121,6 +120,8 @@ API My Love (`www-api`) gửi lịch sử chat sang Website Connect để Thiên
 Trên `www-api`, kiểm tra `MY_LOVE_MONITOR_URL` trỏ tới Monitor, `MY_LOVE_MONITOR_SITE_ID` là ID site đã xác minh, và `MY_LOVE_MONITOR_PROFILE_URL` khớp với URL đã đăng ký, kể cả đường dẫn. Nạp lại cấu hình runtime của `www-api` nếu đã đổi các biến môi trường. Bản Website Connect chưa có hai ô cấu hình trên cần cập nhật Monitor hoặc dùng API cài đặt chat có xác thực theo tài liệu của `www-api`.
 
 ## Kiểm tra chat
+
+Bảo đảm agent Thiên thần được gán một model qua kết nối API đang hoạt động. Website Chat từ chối kết nối `codex-app-server` của hệ thống với mã `WEBSITE_PROVIDER_UNSUPPORTED`. Chọn provider/model dành cho Thiên thần trong cấu hình riêng của agent.
 
 Bấm **Save settings**, mở chat Sunny và gửi một tin mới `@thienthan Ba mẹ Sunny là ai?`. Kiểm tra câu trả lời nhắc đúng tên mẹ Hồng Cẩm, ba Hưng Ngô và hiện nút **Gửi quà**. Thử thêm một tin không có `@thienthan` khi **Gọi Thiên thần** đang tắt để kiểm tra chat chung. Các bước cấu hình này dùng bản frontend Sunny đang chạy.
 
