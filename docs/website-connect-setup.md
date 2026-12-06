@@ -116,4 +116,14 @@ Bạn là Thiên thần, người bạn đồng hành của Sunny. Hãy chào kh
 Avatar là một thiên thần nhỏ với đôi cánh trong suốt, ánh vàng dịu và nụ cười nhẹ. Khi chào khách, Thiên thần vẫy tay. Khi nghe một lời chúc, Thiên thần mỉm cười.
 ```
 
+## Kết nối API My Love
+
+API My Love (`www-api`) gửi lịch sử chat sang Website Connect để Thiên thần hiểu ngữ cảnh. Trong cấu hình chat của Sunny, bật **Accept conversation context from the website backend** và lưu **Website backend credential** bằng đúng giá trị `MY_LOVE_MONITOR_SITE_KEY` trên máy chạy `www-api`. Dùng khóa riêng 64 ký tự hex chữ thường dành cho site Sunny. `WEBSITE_CHAT_RATE_KEY` ở phần VPS dùng để giới hạn lượt trên AI Automation.
+
+Trên `www-api`, kiểm tra `MY_LOVE_MONITOR_URL` trỏ tới Monitor, `MY_LOVE_MONITOR_SITE_ID` là ID site đã xác minh, và `MY_LOVE_MONITOR_PROFILE_URL` khớp với URL đã đăng ký, kể cả đường dẫn. Nạp lại cấu hình runtime của `www-api` nếu đã đổi các biến môi trường. Bản Website Connect chưa có hai ô cấu hình trên cần cập nhật Monitor hoặc dùng API cài đặt chat có xác thực theo tài liệu của `www-api`.
+
+## Kiểm tra chat
+
 Bấm **Save settings**, mở chat Sunny và gửi một tin mới `@thienthan Ba mẹ Sunny là ai?`. Kiểm tra câu trả lời nhắc đúng tên mẹ Hồng Cẩm, ba Hưng Ngô và hiện nút **Gửi quà**. Thử thêm một tin không có `@thienthan` khi **Gọi Thiên thần** đang tắt để kiểm tra chat chung. Các bước cấu hình này dùng bản frontend Sunny đang chạy.
+
+Nếu tin đã xuất hiện nhưng Thiên thần báo bận, đối chiếu log `My Love chat provider failed` trên `www-api` với log `website-connect` trên AI Automation. `WEBSITE_CONTEXT_MODE_MISMATCH` chỉ ra chế độ nhận lịch sử chưa khớp. `WEBSITE_CONTEXT_KEY_REQUIRED` chỉ ra khóa riêng của site đang thiếu hoặc chưa khớp.
