@@ -3,3 +3,22 @@
 #letterDialog .sunny-about-link{margin-top:1.2rem;font:500 14px/1.5 system-ui,sans-serif!important}
 .sunny-about-link a{color:#ffe0ab;text-decoration:underline;text-underline-offset:4px}
 #backdrop{background-image:url('../images/scene-art.jpg')}
+
+/* Keep native scrolling and zoom gestures available to controls outside the scene. */
+html,body{touch-action:manipulation}
+#scene,#gpu,#soft,#overlay,#threeFX,#threeFX canvas{touch-action:pinch-zoom}
+
+body.sunny-keyboard-open #angelSpeech{display:none!important}
+body.sunny-keyboard-open #angel-chat-panel .cp-log{
+ max-height:min(27dvh,220px,max(0px,calc(var(--sunny-visible-height) - var(--sunny-chat-bottom) - 110px)))!important;
+}
+body.sunny-keyboard-open #sunnyWorld{
+ top:var(--sunny-visible-top);
+ bottom:var(--sunny-keyboard);
+}
+body.sunny-keyboard-open #sunnyWorld .sw-shell{max-height:min(90dvh,100%)!important}
+body.sunny-keyboard-open :is(#angelChatProfile,#infoDialog)[open]{
+ top:var(--sunny-visible-top);
+ bottom:var(--sunny-keyboard);
+ max-height:calc(var(--sunny-visible-height) - 16px);
+}

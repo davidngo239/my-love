@@ -21,9 +21,19 @@ body.story-done:not(.prologue-active) #sunnyWorldTint{opacity:1}
 #sunnyBirthday{position:fixed;inset:0;z-index:10;pointer-events:none;overflow:hidden}
 #sunnyBirthday span{position:absolute;top:-40px;color:#ffe2a3;font-size:20px!important;text-shadow:0 0 14px #efa9e8;animation:swFall 5s linear infinite}
 @keyframes swFall{to{transform:translate3d(45px,110vh,0) rotate(170deg);opacity:0}}
-#sunnyWorld{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 45% 35%,#2b163e22,#100a21ae);color:#fdf1e7;isolation:isolate}
-#sunnyWorld.open{display:flex;animation:swEnter .3s ease both}
-@keyframes swEnter{from{opacity:0}to{opacity:1}}
+#sunnyWorld{
+  position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:22px;
+  background:radial-gradient(ellipse at 45% 35%,#2b163e22,#100a21ae);color:#fdf1e7;isolation:isolate;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease-in,visibility 0s linear .18s;
+}
+#sunnyWorld.open{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .26s ease-out;
+}
+@media(prefers-reduced-motion:reduce){
+  #sunnyWorld,#sunnyWorld.open{transition:none}
+}
 #sunnyWorld .sw-shell{width:min(860px,100%);height:min(760px,calc(100dvh - 44px));border:1px solid #f3d6cb32;border-radius:27px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 85% 0%,#71435c4d,transparent 45%),linear-gradient(145deg,#251b3bed,#150e29f7);box-shadow:0 30px 100px #0805148c;backdrop-filter:blur(22px)}
 #sunnyWorld .sw-header{padding:23px 25px 17px;display:flex;align-items:flex-start;gap:14px;border-bottom:1px solid #f3d6cb16}
 #sunnyWorld .sw-identity{flex:1;min-width:0}
@@ -96,7 +106,7 @@ body.story-done:not(.prologue-active) #sunnyWorldTint{opacity:1}
 #sunnyWorld .sw-card-preview p{margin:0;color:#f6dcd8}
 #sunnyWorld .sw-toast{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);background:#33203ff5;border:1px solid #e8c5c850;color:#fff0d9;padding:12px 18px;max-width:85%;border-radius:12px;font-size:12px;z-index:2;box-shadow:0 8px 26px #0b071688;pointer-events:none}
 @media(max-width:700px){#sunnyWorldEntry{top:max(11px,env(safe-area-inset-top));right:13px;font-size:11px!important}#sunnyWorld{padding:10px}#sunnyWorld .sw-shell{height:min(820px,calc(100dvh - 20px));border-radius:20px}#sunnyWorld .sw-header{padding:16px 15px 12px;gap:8px}#sunnyWorld .sw-nav{padding:5px 8px 0}#sunnyWorld .sw-nav button{padding:10px 9px}#sunnyWorld .sw-main{padding:16px 14px 21px}#sunnyWorld .sw-foot{padding:9px 14px}#sunnyWorld .sw-grid{gap:7px}#sunnyWorld .sw-choice{min-height:100px;padding:11px 8px;gap:7px}#sunnyWorld .sw-symbol{width:25px;font-size:20px}#sunnyWorld .sw-choice small{font-size:10px}#sunnyWorld input:not([type=checkbox]),#sunnyWorld textarea,#sunnyWorld select{font-size:16px!important}}
-@media(prefers-reduced-motion:reduce){#sunnyWorldMarks button,#sunnyBirthday span,#sunnyWorld.open{animation:none!important}#sunnyWorldTint{transition:none}}
+@media(prefers-reduced-motion:reduce){#sunnyWorldMarks button,#sunnyBirthday span{animation:none!important}#sunnyWorldTint{transition:none}}
 
 /* Original V66 cascade: id="sunny47-compact" */
 

@@ -46,7 +46,7 @@
   background:#9b6a6254;
   color:#ffe5ba;
 }
-#sunnyWorld .sw-gift-options :is(.sw-gift-color,.sw-gift-visibility){
+#sunnyWorld .sw-gift-options .sw-gift-color{
   position:relative;
   display:flex;
   align-items:center;
@@ -61,7 +61,7 @@
   color:#f7e7ef;
   cursor:pointer;
 }
-#sunnyWorld .sw-gift-options :is(.sw-gift-color,.sw-gift-visibility):hover{border-color:#dcb4cc8f}
+#sunnyWorld .sw-gift-options .sw-gift-color:hover{border-color:#dcb4cc8f}
 #sunnyWorld .sw-gift-color-value{display:flex;align-items:center;gap:8px;color:#ead2e2;font-size:11px;font-variant-numeric:tabular-nums}
 #sunnyWorld .sw-gift-color-swatch{
   width:18px;
@@ -71,17 +71,10 @@
   border-radius:50%;
   background:var(--swatch-color);
 }
-#sunnyWorld .sw-gift-visibility strong,#sunnyWorld .sw-gift-visibility small{display:block}
-#sunnyWorld .sw-gift-visibility small{margin-top:2px;color:#ddc4d7;font-size:11px}
-#sunnyWorld .sw-gift-visibility input{width:16px;height:16px;margin:0;accent-color:#f5c998;cursor:pointer}
-#sunnyWorld .sw-gift-visibility:has(input:checked){border-color:#ecc195aa;background:#9b6a623e}
 #sunnyWorld :is(
   .sw-placement-choices input:focus-visible + .sw-placement-tile,
-  .sw-gift-color:has(input:focus-visible),
-  .sw-gift-visibility:has(input:focus-visible)
+  .sw-gift-color:has(input:focus-visible)
 ){outline:2px solid #ffe3b4;outline-offset:2px}
-#sunnyWorld .sw-public-consent{display:flex!important;visibility:visible!important;align-items:flex-start!important;margin:9px 0!important}
-#sunnyWorld .sw-public-consent input{flex:none}
 #sunnyWorld .sw-collection-head{margin:0 0 12px;display:block}
 #sunnyWorld .sw-collection-head h3{margin:0;font-size:16px;line-height:1.45}
 #sunnyWorld .sw-gallery{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}

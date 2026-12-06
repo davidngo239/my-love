@@ -47,7 +47,7 @@ await SunnyGiftAPI.use({
 | PUT | `/api/my-love/gifts/:id` | 200, stored gift |
 | DELETE | `/api/my-love/gifts/:id` | 204 (idempotent, including already deleted) |
 
-The HTTP adapter sends `Idempotency-Key`: client gift ID for POST, operation ID for PUT/DELETE. Backend must enforce a unique gift ID and idempotent mutation semantics; a client retry cannot guarantee exactly-once processing on a non-idempotent server. Responses for POST/PUT must include the same ID and valid layout. GET must return all records the current viewer is authorized to see, including their own submitted gifts.
+The HTTP adapter sends `Idempotency-Key`: client gift ID for POST, operation ID for PUT/DELETE. Backend must enforce a unique gift ID and idempotent mutation semantics; a client retry cannot guarantee exactly-once processing on a non-idempotent server. Responses for POST/PUT must include the same ID and valid layout. The API publishes public gifts after validating and saving them, and determines their state itself. Private gifts and sealed letters are visible only to their owner. GET must return all records the current viewer is authorized to see, including their own submitted gifts.
 
 Example gift:
 
@@ -90,4 +90,4 @@ The production build uses the HTTPS My Love URL from site.config.json. SUNNY_GIF
 
     SUNNY_GIFT_API=http://127.0.0.1:3000/api/my-love npm run dev
 
-A preview without the override uses the local adapter. The My Love HTTP adapter keeps an anonymous owner token in localStorage for this browser. Clearing the token removes access to unapproved gifts on this browser. Media URLs returned by the API are resolved against the configured API host.
+A preview without the override uses the local adapter. The My Love HTTP adapter keeps an anonymous owner token in localStorage for this browser. Clearing the token removes access to owner-only gifts on this browser. Media URLs returned by the API are resolved against the configured API host.

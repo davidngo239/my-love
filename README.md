@@ -45,7 +45,7 @@ Bản preview để `noindex,follow`, không tạo sitemap hay canonical giả. 
 ## Backend và bảo mật
 
 - Làm theo [hướng dẫn khởi tạo Website Connect cho Sunny](docs/website-connect-setup.md) để cấu hình agent Thiên thần, đặt biến môi trường trên VPS và thử chat công khai.
-- Tham khảo `docs/gift-api.md` và `AGENTS.md`. Giữ API, ID/layout, optimistic update, retry, cache/outbox từ V66. API công khai phải lọc quà đã được duyệt, xác thực và kiểm tra upload. Không index lời chúc riêng tư, media chưa duyệt, thông tin nhận tiền, khu vực quản trị; robots.txt không phải biện pháp bảo mật. Backend xử lý CORS, chống spam và idempotency. Trước khi mở public cần kiểm tra backend thật, lưu trữ thật, chat, kênh social và quyền riêng tư của bé.
+- Tham khảo `docs/gift-api.md` và `AGENTS.md`. Giữ API, ID/layout, optimistic update, retry, cache/outbox từ V66. API xác thực và kiểm tra upload trước khi lưu, rồi chỉ trả dữ liệu khách được phép xem. Không index lời chúc riêng tư, media riêng tư, thông tin nhận tiền, khu vực quản trị; robots.txt không phải biện pháp bảo mật. Backend xử lý CORS, chống spam và idempotency. Trước khi mở public cần kiểm tra backend thật, lưu trữ thật, chat, kênh social và quyền riêng tư của bé.
 - `window.SunnyGiftConfig` được khai báo trước gift engine ở config build. URL social có href ngay trong HTML production khi được cấu hình. Thiết lập khác giữ nguyên public API `SunnySocial`, `SunnyAngelChat`, `SunnyUniverse`.
 - V67 không tự thêm tracker, quảng cáo, tài khoản, hay dữ liệu giả. Không nhúng token/API key vào file frontend.
 
