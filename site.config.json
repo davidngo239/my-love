@@ -1,8 +1,18 @@
 {
-  "siteUrl": "",
+  "siteUrl": "https://sunny.anhdevcapital.com",
   "siteName": "Sunny",
-  "title": "Sunny - Mặt trời bé nhỏ | Thế giới yêu thương của bé",
-  "description": "Chào mừng đến thế giới của Sunny, mặt trời bé nhỏ của ba mẹ. Khám phá hoa sen, trò chuyện cùng thiên thần và gửi lời chúc, quà yêu thương dành cho bé.",
+  "title": "Sunny – Mặt trời bé nhỏ của ba mẹ",
+  "description": "Ghé thăm khu vườn sen của Sunny, đọc thư ba gửi con, trò chuyện cùng Thiên thần và gửi một món quà kèm lời chúc cho bé.",
+  "overview": [
+    "Sunny – Mặt trời bé nhỏ của ba mẹ là một website kỷ niệm do ba Hưng làm để chào đón con gái. Câu chuyện bắt đầu bằng lá thư của ba và mở ra một khu vườn với hoa sen bảy sắc, ánh sáng, mặt nước và tiếng piano. Ở giữa khu vườn, mẹ ôm Sunny trong một bong bóng nước.",
+    "Người ghé thăm có thể trò chuyện với Thiên thần, viết lời chúc và gửi một món quà cho Sunny. Mỗi món quà là cách để người thân và bạn bè lưu lại một lời chào, một kỷ niệm hay điều họ mong cho bé. Website cũng có câu chuyện riêng về món quà đầu tiên của ba và lý do gia đình chọn tên Sunny."
+  ],
+  "homeSummary": "Trang chủ mở đầu với lá thư ba gửi Sunny. Sau phần mở đầu, chạm vào bong bóng giữa khu vườn sen để xem bé cử động hoặc nhắn cho Thiên thần để hỏi về câu chuyện. Mục Gửi quà cho phép chọn một vật phẩm và viết lời chúc. Quà của Sunny là nơi xem những món quà được chia sẻ công khai. Mục Chia sẻ cho phép tạo thiệp Dear Sunny và gửi đường dẫn để mời người khác ghé thăm.",
+  "about": {
+    "title": "Câu chuyện của Sunny – Món quà đầu tiên của ba",
+    "description": "Đọc câu chuyện ba Hưng làm khu vườn sen đón Sunny, vì sao ba mẹ chọn tên con và những điều gia đình muốn lưu lại cho bé.",
+    "summary": "Trang Câu chuyện của Sunny kể về món quà đầu tiên ba Hưng bắt đầu làm trước khi con chào đời. Bài viết giải thích vì sao tên Sunny gợi cho ba mẹ nhớ đến ánh nắng, giới thiệu hình ảnh mẹ ôm con trong khu vườn sen và kể về những lời chúc gia đình muốn giữ để bé đọc sau này. Từ bài viết, khách có thể quay về khu vườn tương tác để gặp Thiên thần hoặc gửi lời chào cho Sunny."
+  },
   "social": {
     "tiktok": "https://www.tiktok.com/@nhababysunny",
     "facebook": "https://www.facebook.com/people/M%E1%BA%B9-Cam-Cam-n%C3%A8/100084854802111/"

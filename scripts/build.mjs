@@ -38,10 +38,130 @@ for(const p of files.filter(p=>['.js','.css'].includes(path.extname(p))))await e
 await emit('assets/js/config.js',`// Public runtime config generated at build; never store secrets here.\nwindow.SUNNY_SOCIAL_CHANNELS=${json(social)};\nwindow.SunnyGiftConfig=${json(api?{baseURL:api}:{})};\nwindow.SUNNY_SITE_CONFIG=${json({chatApiBaseURL:chatApi,giftTransferEnabled,giftTransfer:giftTransferEnabled?cfg.giftTransfer||null:null})};\n`);
 // Configure optional bank recipient through existing public interface after the deferred scripts run.
 await emit('assets/js/integrations.js',`document.addEventListener('DOMContentLoaded',()=>{const t=window.SUNNY_SITE_CONFIG?.giftTransfer;if(t)window.SunnyUniverse?.configureGiftTransfer?.(t);});\n`);
-const ogPath=manifest['assets/images/og-sunny.jpg'];const iconPath=manifest['assets/images/favicon.svg'];
-function head(page){const url=publish?siteUrl+page.route:'';const image=publish?siteUrl+'/'+ogPath:page.prefix+ogPath;const tags=[`<title>${esc(page.title)}</title>`,`<meta name="description" content="${esc(page.description)}">`,`<meta name="robots" content="${publish?'index,follow,max-image-preview:large':'noindex,follow'}">`,`<link rel="icon" type="image/svg+xml" href="${page.prefix+iconPath}">`,`<meta property="og:type" content="website">`,`<meta property="og:locale" content="vi_VN">`,`<meta property="og:site_name" content="${esc(cfg.siteName)}">`,`<meta property="og:title" content="${esc(page.title)}">`,`<meta property="og:description" content="${esc(page.description)}">`,`<meta property="og:image" content="${esc(image)}">`,`<meta property="og:image:width" content="1200">`,`<meta property="og:image:height" content="630">`,`<meta property="og:image:alt" content="Hoa sen bảy sắc và thế giới yêu thương của Sunny">`,`<meta name="twitter:card" content="summary_large_image">`,`<meta name="twitter:title" content="${esc(page.title)}">`,`<meta name="twitter:description" content="${esc(page.description)}">`,`<meta name="twitter:image" content="${esc(image)}">`];
-if(publish){tags.push(`<link rel="canonical" href="${esc(url)}">`,`<meta property="og:url" content="${esc(url)}">`);const graph=[{'@type':'WebSite','@id':siteUrl+'/#website',url:siteUrl+'/',name:cfg.siteName,inLanguage:'vi',...(Object.values(social).some(Boolean)?{sameAs:Object.values(social).filter(Boolean)}:{})},{'@type':page.route==='/'?'WebPage':'AboutPage','@id':url+'#webpage',url,name:page.title,description:page.description,inLanguage:'vi',isPartOf:{'@id':siteUrl+'/#website'},primaryImageOfPage:{'@type':'ImageObject',url:image,width:1200,height:630}}];tags.push(`<script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script>`);}return tags.join('\n');}
-const pages=[{file:'index.html',route:'/',prefix:'./',title:cfg.title,description:cfg.description},{file:'about/index.html',route:'/about/',prefix:'../',title:'Câu chuyện của Sunny - Món quà đầu tiên của ba',description:'Vì sao ba mẹ đặt tên con là Sunny và câu chuyện về món quà đầu tiên ba dành cho bé.'}];
+const imageAlt = 'Tên Sunny, dòng chữ Mặt trời bé nhỏ của ba mẹ và khu vườn hoa sen bảy sắc.';
+const openGraphImages = [
+  { file: 'og-sunny.jpg', width: 1200, height: 630 },
+  { file: 'og-sunny-square.jpg', width: 630, height: 630 },
+];
+const xImage = 'og-sunny-x.jpg';
+
+function imagePath(file) {
+  const target = manifest[`assets/images/${file}`];
+  if (!target) throw Error(`Missing image asset: ${file}`);
+  return target;
+}
+
+await write('favicon.ico', await fs.readFile(path.join(source, 'favicon.ico')));
+await write('site.webmanifest', json({
+  name: cfg.siteName,
+  short_name: cfg.siteName,
+  lang: 'vi',
+  start_url: '/',
+  theme_color: '#170e25',
+  background_color: '#170e25',
+  icons: [192, 512].map(size => ({
+    src: `/${imagePath(`sunny-${size}.png`)}`,
+    sizes: `${size}x${size}`,
+    type: 'image/png',
+  })),
+}));
+
+function head(page) {
+  const pageUrl = siteUrl + page.route;
+  const assetUrl = file => page.prefix + imagePath(file);
+  const socialImageUrl = file => publish ? `${siteUrl}/${imagePath(file)}` : assetUrl(file);
+  const tags = [
+    `<title>${esc(page.title)}</title>`,
+    `<meta name="description" content="${esc(page.description)}">`,
+    `<meta name="robots" content="${publish ? 'index,follow,max-image-preview:large' : 'noindex,follow'}">`,
+    `<link rel="icon" href="${page.prefix}favicon.ico" sizes="16x16 32x32 48x48">`,
+    `<link rel="icon" type="image/png" href="${assetUrl('favicon-96.png')}" sizes="96x96">`,
+    `<link rel="icon" type="image/svg+xml" href="${assetUrl('favicon.svg')}" sizes="any">`,
+    `<link rel="apple-touch-icon" href="${assetUrl('apple-touch-icon.png')}" sizes="180x180">`,
+    `<link rel="manifest" href="${page.prefix}site.webmanifest">`,
+    '<meta property="og:type" content="website">',
+    '<meta property="og:locale" content="vi_VN">',
+    `<meta property="og:site_name" content="${esc(cfg.siteName)}">`,
+    `<meta property="og:title" content="${esc(page.title)}">`,
+    `<meta property="og:description" content="${esc(page.description)}">`,
+  ];
+
+  for (const { file, width, height } of openGraphImages) {
+    tags.push(
+      `<meta property="og:image" content="${esc(socialImageUrl(file))}">`,
+      '<meta property="og:image:type" content="image/jpeg">',
+      `<meta property="og:image:width" content="${width}">`,
+      `<meta property="og:image:height" content="${height}">`,
+      `<meta property="og:image:alt" content="${esc(imageAlt)}">`,
+    );
+  }
+
+  tags.push(
+    '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:title" content="${esc(page.title)}">`,
+    `<meta name="twitter:description" content="${esc(page.description)}">`,
+    `<meta name="twitter:image" content="${esc(socialImageUrl(xImage))}">`,
+    `<meta name="twitter:image:alt" content="${esc(imageAlt)}">`,
+  );
+
+  if (publish) {
+    const sameAs = Object.values(social).filter(Boolean);
+    const siteId = siteUrl + '/#website';
+    const [primaryImage] = openGraphImages;
+    const graph = [
+      {
+        '@type': 'WebSite',
+        '@id': siteId,
+        url: siteUrl + '/',
+        name: cfg.siteName,
+        description: cfg.overview.join('\n\n'),
+        inLanguage: 'vi',
+        ...(sameAs.length ? { sameAs } : {}),
+      },
+      {
+        '@type': page.type,
+        '@id': pageUrl + '#webpage',
+        url: pageUrl,
+        name: page.title,
+        description: page.summary,
+        inLanguage: 'vi',
+        isPartOf: { '@id': siteId },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: socialImageUrl(primaryImage.file),
+          width: primaryImage.width,
+          height: primaryImage.height,
+        },
+      },
+    ];
+    tags.push(
+      `<link rel="canonical" href="${esc(pageUrl)}">`,
+      `<meta property="og:url" content="${esc(pageUrl)}">`,
+      `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`,
+    );
+  }
+
+  return tags.join('\n');
+}
+
+const pages = [
+  {
+    file: 'index.html',
+    route: '/',
+    prefix: './',
+    type: 'WebPage',
+    title: cfg.title,
+    description: cfg.description,
+    summary: cfg.homeSummary,
+  },
+  {
+    file: 'about/index.html',
+    route: '/about/',
+    prefix: '../',
+    type: 'AboutPage',
+    ...cfg.about,
+  },
+];
 for(const page of pages){let html=await fs.readFile(path.join(source,page.file),'utf8');html=rewrite(html);html=html.replace('<!-- SEO_HEAD -->',head(page)).replaceAll('__TIKTOK_ATTR__',social.tiktok?`href="${esc(social.tiktok)}"`:'').replaceAll('__FACEBOOK_ATTR__',social.facebook?`href="${esc(social.facebook)}"`:'');if(page.route==='/'&&websiteProof)html=html.replace('</head>',`<meta name="coolkits-site-verification" content="${esc(websiteProof)}">\n</head>`);if(page.route==='/')html=html.replace('</head>',`<script src="./${manifest['assets/js/integrations.js']}" defer></script>\n</head>`);await write(page.file,html);}
 // Crawlable noindex preview. Production robots permits JS/CSS; privacy is enforced by API authorization.
 await write('robots.txt','User-agent: *\nAllow: /\n'+(publish?`Sitemap: ${siteUrl}/sitemap.xml\n`:''));
